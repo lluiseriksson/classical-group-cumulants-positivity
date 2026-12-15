@@ -123,71 +123,13 @@ theorem centrosymmetric_det4 (a0 a1 a2 a3 : Int) :
     omega
   exact target_lhs.trans target_rhs.symm
 
-/-- Exact Morse-Bott codimension for U(2m): dim U(2m) - dim Gr_C(m, 2m) = 2 m^2. -/
-theorem morse_bott_UN_codim (m : Nat) :
-    4 * m * m - 2 * m * m = 2 * (m * m) := by
-  have h1 : 4 * m * m = 4 * (m * m) := Nat.mul_assoc 4 m m
-  have h2 : 2 * m * m = 2 * (m * m) := Nat.mul_assoc 2 m m
-  rw [h1, h2]
-  omega
+-- Lie-algebra normal codimension formulas d_perp(p, q) = dim g_p + dim g_q
+def uCodim (p q : Nat) : Nat := p * p + q * q
+def spCodim (p q : Nat) : Nat := p * (2 * p + 1) + q * (2 * q + 1)
+def oCodim (p q : Nat) : Nat := p * (p - 1) / 2 + q * (q - 1) / 2
 
-/-- Exact Morse-Bott codimension for Sp(2m): dim Sp(2m) - dim Gr_H(m, 2m) = 2 (2m^2 + m). -/
-theorem morse_bott_Spn_codim (m : Nat) :
-    2 * m * (4 * m + 1) - 4 * m * m = 2 * (2 * m * m + m) := by
-  have h1 : 2 * m * (4 * m + 1) = 8 * (m * m) + 2 * m := by
-    rw [Nat.mul_add, Nat.mul_one]
-    have h8 : 2 * m * (4 * m) = 8 * (m * m) := by
-      have : (8 : Nat) = 2 * 4 := rfl
-      rw [this]; ac_rfl
-    omega
-  have h2 : 4 * m * m = 4 * (m * m) := Nat.mul_assoc 4 m m
-  have h3 : 2 * (2 * m * m + m) = 4 * (m * m) + 2 * m := by
-    rw [Nat.mul_add, Nat.mul_assoc 2 m m]
-    have h4 : 2 * (2 * (m * m)) = 4 * (m * m) := by
-      have : (4 : Nat) = 2 * 2 := rfl
-      rw [this]; ac_rfl
-    omega
-  omega
-
-/-- Exact Morse-Bott codimension for SO(4m): dim SO(4m) - dim Gr_R(2m, 4m) = 2 (2m^2 - m). -/
-theorem morse_bott_SO4m_codim (m : Nat) :
-    2 * m * (4 * m - 1) - 4 * m * m = 2 * (2 * m * m - m) := by
-  cases m with
-  | zero => rfl
-  | succ k =>
-    have h1 : 2 * (k + 1) * (4 * (k + 1) - 1) = 8 * ((k + 1) * (k + 1)) - 2 * (k + 1) := by
-      rw [Nat.mul_sub_left_distrib, Nat.mul_one]
-      have h8 : 2 * (k + 1) * (4 * (k + 1)) = 8 * ((k + 1) * (k + 1)) := by
-        have : (8 : Nat) = 2 * 4 := rfl
-        rw [this]; ac_rfl
-      omega
-    have h2 : 4 * (k + 1) * (k + 1) = 4 * ((k + 1) * (k + 1)) := Nat.mul_assoc 4 (k + 1) (k + 1)
-    have h3 : 2 * (2 * (k + 1) * (k + 1) - (k + 1)) = 4 * ((k + 1) * (k + 1)) - 2 * (k + 1) := by
-      rw [Nat.mul_sub_left_distrib, Nat.mul_assoc 2 (k + 1) (k + 1)]
-      have h4 : 2 * (2 * ((k + 1) * (k + 1))) = 4 * ((k + 1) * (k + 1)) := by
-        have : (4 : Nat) = 2 * 2 := rfl
-        rw [this]; ac_rfl
-      omega
-    have hge : 2 * (k + 1) ≤ 4 * ((k + 1) * (k + 1)) := by
-      have hsq : k + 1 ≤ (k + 1) * (k + 1) := Nat.le_mul_self (k + 1)
-      omega
-    omega
-
-/-- Exact Morse-Bott codimension for O(2m): dim O(2m) - dim Gr_R(m, 2m) = m(m - 1), always even. -/
-theorem morse_bott_O2m_codim (m : Nat) :
-    m * (2 * m - 1) - m * m = m * (m - 1) := by
-  cases m with
-  | zero => rfl
-  | succ k =>
-    have hsub : 2 * (k + 1) - 1 = (k + 1) + k := by omega
-    have h1 : (k + 1) * (2 * (k + 1) - 1) = (k + 1) * (k + 1) + (k + 1) * k := by
-      rw [hsub, Nat.mul_add]
-    have h2 : k + 1 - 1 = k := by omega
-    rw [h1, h2]
-    omega
-
-theorem morse_bott_O2m_codim_even (m : Nat) : 2 ∣ m * (m - 1) := by
-  cases m with
+theorem even_mul_pred (n : Nat) : 2 ∣ n * (n - 1) := by
+  cases n with
   | zero => exact ⟨0, rfl⟩
   | succ k =>
     have hsub : k + 1 - 1 = k := by omega
@@ -203,17 +145,174 @@ theorem morse_bott_O2m_codim_even (m : Nat) : 2 ∣ m * (m - 1) := by
       conv => lhs; arg 1; rw [hk1]
       ac_rfl
 
-/-- Exact +1 codimension dominance gap between O^+(2m) and O^-(2m) for both parities of m. -/
-theorem morse_bott_O_even_subleading_gap (k : Nat) :
-    (4 * k * k - 2 * k + 1) - (4 * k * k - 2 * k) = 1 := by
+/-- Balanced codimension for U(2m): dim u(m) + dim u(m) = 2 m^2. -/
+theorem codim_UN_balanced (m : Nat) : uCodim m m = 2 * (m * m) := by
+  unfold uCodim; omega
+
+/-- Subleading codimension gap for U(2m): uCodim(m+1, m-1) = uCodim(m, m) + 2 (giving O(r^{-1})). -/
+theorem codim_UN_subleading_gap (m : Nat) (hm : m ≥ 1) :
+    uCodim (m + 1) (m - 1) = uCodim m m + 2 := by
+  unfold uCodim
+  cases m with
+  | zero => omega
+  | succ k =>
+    have h1 : (k + 2) * (k + 2) = (k + 1) * (k + 1) + 2 * (k + 1) + 1 := by
+      have : k + 2 = (k + 1) + 1 := by omega
+      rw [this, Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]
+      omega
+    have h2 : (k + 1) * (k + 1) = k * k + 2 * k + 1 := by
+      rw [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]
+      omega
+    have hsub : k + 1 - 1 = k := by omega
+    rw [hsub, h1]
+    omega
+
+/-- Balanced codimension for Sp(2m): dim sp(m) + dim sp(m) = 2 (2m^2 + m). -/
+theorem codim_Spn_balanced (m : Nat) : spCodim m m = 2 * (2 * (m * m) + m) := by
+  unfold spCodim
+  rw [Nat.mul_add, Nat.mul_one]
+  have h2 : m * (2 * m) = 2 * (m * m) := by ac_rfl
+  rw [h2]; omega
+
+/-- Subleading codimension gap for Sp(2m): spCodim(m+1, m-1) = spCodim(m, m) + 4 (giving O(r^{-2})). -/
+theorem codim_Spn_subleading_gap (m : Nat) (hm : m ≥ 1) :
+    spCodim (m + 1) (m - 1) = spCodim m m + 4 := by
+  unfold spCodim
+  cases m with
+  | zero => omega
+  | succ k =>
+    have hsub : k + 1 - 1 = k := by omega
+    rw [hsub]
+    have ha : (k + 2) * (2 * (k + 2) + 1) = 2 * (k * k) + 9 * k + 10 := by
+      have : 2 * (k + 2) + 1 = 2 * k + 5 := by omega
+      rw [this, Nat.add_mul, Nat.mul_add, Nat.mul_add]
+      have h2k : k * (2 * k) = 2 * (k * k) := by ac_rfl
+      omega
+    have hb : k * (2 * k + 1) = 2 * (k * k) + k := by
+      rw [Nat.mul_add, Nat.mul_one]
+      have h2k : k * (2 * k) = 2 * (k * k) := by ac_rfl
+      omega
+    have hc : (k + 1) * (2 * (k + 1) + 1) = 2 * (k * k) + 5 * k + 3 := by
+      have : 2 * (k + 1) + 1 = 2 * k + 3 := by omega
+      rw [this, Nat.add_mul, Nat.mul_add, Nat.mul_add, Nat.one_mul]
+      have h2k : k * (2 * k) = 2 * (k * k) := by ac_rfl
+      omega
+    rw [ha, hb, hc]; omega
+
+/-- Balanced codimension for O(2m): dim o(m) + dim o(m) = m(m - 1). -/
+theorem codim_O2m_balanced (m : Nat) : oCodim m m = m * (m - 1) := by
+  unfold oCodim
+  rcases even_mul_pred m with ⟨t, ht⟩
+  rw [ht, Nat.mul_div_cancel_left t (by omega)]
   omega
 
-theorem morse_bott_O_odd_subleading_gap (k : Nat) :
-    (4 * k * k + 2 * k + 1) - (4 * k * k + 2 * k) = 1 := by
-  omega
+/-- Balanced codimension for SO(4m): dim o(2m) + dim o(2m) = 2 (2m^2 - m). -/
+theorem codim_SO4m_balanced (m : Nat) : oCodim (2 * m) (2 * m) = 2 * (2 * (m * m) - m) := by
+  rw [codim_O2m_balanced]
+  cases m with
+  | zero => rfl
+  | succ k =>
+    have h1 : 2 * (k + 1) * (2 * (k + 1) - 1) = 4 * ((k + 1) * (k + 1)) - 2 * (k + 1) := by
+      rw [Nat.mul_sub_left_distrib, Nat.mul_one]
+      have h4 : 2 * (k + 1) * (2 * (k + 1)) = 4 * ((k + 1) * (k + 1)) := by
+        have : (4 : Nat) = 2 * 2 := rfl
+        rw [this]; ac_rfl
+      rw [h4]
+    have h2 : 2 * (2 * ((k + 1) * (k + 1)) - (k + 1)) = 4 * ((k + 1) * (k + 1)) - 2 * (k + 1) := by
+      rw [Nat.mul_sub_left_distrib]
+      have h4 : 2 * (2 * ((k + 1) * (k + 1))) = 4 * ((k + 1) * (k + 1)) := by
+        have : (4 : Nat) = 2 * 2 := rfl
+        rw [this]; ac_rfl
+      rw [h4]
+    rw [h1, h2]
 
-/-- Exact mod-4 determinant criterion for balanced involution diag(I_n, -I_n) in SO(2n), SU(2n). -/
-theorem balanced_involution_det_mod4 (n : Nat) :
+/-- Exact +1 codimension gap in O(2m) between balanced (m, m) and opposite-coset (m+1, m-1)
+    for all m >= 1 (yielding the O(r^{-1/2}) relative correction in Theorem 4(a)). -/
+theorem codim_O2m_subleading_gap (m : Nat) (hm : m ≥ 1) :
+    oCodim (m + 1) (m - 1) = oCodim m m + 1 := by
+  rw [codim_O2m_balanced]
+  unfold oCodim
+  cases m with
+  | zero => omega
+  | succ k =>
+    have hsub1 : k + 2 - 1 = k + 1 := by omega
+    have hsub2 : k + 1 - 1 = k := by omega
+    rw [hsub1, hsub2]
+    rcases even_mul_pred (k + 2) with ⟨t1, ht1⟩
+    rcases even_mul_pred k with ⟨t2, ht2⟩
+    have h1' : (k + 2) * (k + 1) = 2 * t1 := by rw [← hsub1]; exact ht1
+    rw [h1', ht2, Nat.mul_div_cancel_left t1 (by omega), Nat.mul_div_cancel_left t2 (by omega)]
+    -- Check 2 * (t1 + t2) = (k+2)*(k+1) + k*(k-1) = 2*(k+1)*k + 2!
+    have hsum : (k + 2) * (k + 1) + k * (k - 1) = 2 * ((k + 1) * k) + 2 := by
+      cases k with
+      | zero => rfl
+      | succ j =>
+        have hj : j + 1 - 1 = j := by omega
+        rw [hj]
+        have p1 : (j + 3) * (j + 2) = j * j + 5 * j + 6 := by
+          have : j + 3 = j + 3 := rfl
+          rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]; omega
+        have p2 : (j + 1) * j = j * j + j := by
+          rw [Nat.add_mul, Nat.one_mul]
+        have p3 : (j + 2) * (j + 1) = j * j + 3 * j + 2 := by
+          rw [Nat.add_mul, Nat.mul_add, Nat.mul_add, Nat.mul_one]; omega
+        rw [p1, p2, p3]; omega
+    omega
+
+/-- Exact +4 codimension gap in SO(4m) between balanced (2m, 2m) and next even-parity (2m+2, 2m-2)
+    for all m >= 1 (yielding the O(r^{-1}) remainder in Theorem 4(a)). -/
+theorem codim_SO4m_subleading_gap (m : Nat) (hm : m ≥ 1) :
+    oCodim (2 * m + 2) (2 * m - 2) = oCodim (2 * m) (2 * m) + 4 := by
+  rw [codim_O2m_balanced]
+  unfold oCodim
+  cases m with
+  | zero => omega
+  | succ k =>
+    have hs1 : 2 * (k + 1) + 2 - 1 = 2 * k + 3 := by omega
+    have hs2 : 2 * (k + 1) - 2 = 2 * k := by omega
+    have hs3 : 2 * (k + 1) + 2 = 2 * k + 4 := by omega
+    rw [hs1, hs2, hs3]
+    rcases even_mul_pred (2 * k + 4) with ⟨t1, ht1⟩
+    rcases even_mul_pred (2 * k) with ⟨t2, ht2⟩
+    have h1' : (2 * k + 4) * (2 * k + 3) = 2 * t1 := by
+      have : 2 * k + 4 - 1 = 2 * k + 3 := by omega
+      rw [← this]; exact ht1
+    rw [h1', ht2, Nat.mul_div_cancel_left t1 (by omega), Nat.mul_div_cancel_left t2 (by omega)]
+    have hsum : (2 * k + 4) * (2 * k + 3) + 2 * k * (2 * k - 1)
+        = 2 * (2 * (k + 1) * (2 * (k + 1) - 1)) + 8 := by
+      cases k with
+      | zero => rfl
+      | succ j =>
+        have h2j1 : 2 * (j + 1) - 1 = 2 * j + 1 := by omega
+        have h2j3 : 2 * (j + 2) - 1 = 2 * j + 3 := by omega
+        have h2j4 : 2 * (j + 1) + 4 = 2 * j + 6 := by omega
+        have h2j5 : 2 * (j + 1) + 3 = 2 * j + 5 := by omega
+        rw [h2j1, h2j3, h2j4, h2j5]
+        have q1 : (2 * j + 6) * (2 * j + 5) = 4 * (j * j) + 22 * j + 30 := by
+          rw [Nat.add_mul, Nat.mul_add, Nat.mul_add]
+          have h4 : 2 * j * (2 * j) = 4 * (j * j) := by
+            have : (4 : Nat) = 2 * 2 := rfl
+            rw [this]; ac_rfl
+          omega
+        have q2 : 2 * (j + 1) * (2 * j + 1) = 4 * (j * j) + 6 * j + 2 := by
+          have : 2 * (j + 1) = 2 * j + 2 := by omega
+          rw [this, Nat.add_mul, Nat.mul_add, Nat.mul_add, Nat.mul_one]
+          have h4 : 2 * j * (2 * j) = 4 * (j * j) := by
+            have : (4 : Nat) = 2 * 2 := rfl
+            rw [this]; ac_rfl
+          omega
+        have q3 : 2 * (j + 2) * (2 * j + 3) = 4 * (j * j) + 14 * j + 12 := by
+          have : 2 * (j + 2) = 2 * j + 4 := by omega
+          rw [this, Nat.add_mul, Nat.mul_add, Nat.mul_add]
+          have h4 : 2 * j * (2 * j) = 4 * (j * j) := by
+            have : (4 : Nat) = 2 * 2 := rfl
+            rw [this]; ac_rfl
+          omega
+        rw [q1, q2, q3]; omega
+    omega
+
+/-- Determinant sign parity criterion for balanced involution diag(I_n, -I_n): (-1)^n = 1 <-> 2 | n. -/
+theorem balanced_involution_det_parity (n : Nat) :
     ((-1 : Int) ^ n = 1) ↔ n % 2 = 0 := by
   induction n with
   | zero => simp

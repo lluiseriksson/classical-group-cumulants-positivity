@@ -1,6 +1,6 @@
 import ClassicalGroupPositivity
 
--- Exhaustive axiom audit of all public theorems in ClassicalGroupPositivity.
+-- Exhaustive axiom audit of all 34 public theorems in ClassicalGroupPositivity.
 -- Pure-Init Lean 4.36.0: only propext and Quot.sound permitted (zero sorryAx,
 -- zero Classical.choice, zero Lean.ofReduceBool / Lean.trustCompiler).
 
@@ -30,11 +30,13 @@ import ClassicalGroupPositivity
 
 #print axioms ClassicalGroupPositivity.centrosymmetric_det2
 #print axioms ClassicalGroupPositivity.centrosymmetric_det4
-#print axioms ClassicalGroupPositivity.morse_bott_UN_codim
-#print axioms ClassicalGroupPositivity.morse_bott_Spn_codim
-#print axioms ClassicalGroupPositivity.morse_bott_SO4m_codim
-#print axioms ClassicalGroupPositivity.morse_bott_O2m_codim
-#print axioms ClassicalGroupPositivity.morse_bott_O2m_codim_even
-#print axioms ClassicalGroupPositivity.morse_bott_O_even_subleading_gap
-#print axioms ClassicalGroupPositivity.morse_bott_O_odd_subleading_gap
-#print axioms ClassicalGroupPositivity.balanced_involution_det_mod4
+#print axioms ClassicalGroupPositivity.even_mul_pred
+#print axioms ClassicalGroupPositivity.codim_UN_balanced
+#print axioms ClassicalGroupPositivity.codim_UN_subleading_gap
+#print axioms ClassicalGroupPositivity.codim_Spn_balanced
+#print axioms ClassicalGroupPositivity.codim_Spn_subleading_gap
+#print axioms ClassicalGroupPositivity.codim_O2m_balanced
+#print axioms ClassicalGroupPositivity.codim_SO4m_balanced
+#print axioms ClassicalGroupPositivity.codim_O2m_subleading_gap
+#print axioms ClassicalGroupPositivity.codim_SO4m_subleading_gap
+#print axioms ClassicalGroupPositivity.balanced_involution_det_parity
