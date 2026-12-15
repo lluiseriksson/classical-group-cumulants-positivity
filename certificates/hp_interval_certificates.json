@@ -119,7 +119,8 @@
             "0.4561947127365570721685"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "1.5",
@@ -140,7 +141,8 @@
             "0.247203002339654845578"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "3.0",
@@ -161,7 +163,8 @@
             "0.07392872558869344184326"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "6.0",
@@ -182,7 +185,8 @@
             "0.01554061570184534072226"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         }
       ],
       "U(2)": [
@@ -205,7 +209,8 @@
             "0.119855577045296786584"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "1.5",
@@ -226,7 +231,8 @@
             "0.2530493728921281366835"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "3.0",
@@ -247,7 +253,8 @@
             "0.1666833252178595877266"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "6.0",
@@ -268,7 +275,8 @@
             "0.03549675569097080927233"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         }
       ],
       "U(3)": [
@@ -291,7 +299,8 @@
             "0.01522164494729887364032"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "1.5",
@@ -312,7 +321,8 @@
             "0.1102212883849675661414"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "3.0",
@@ -333,7 +343,8 @@
             "0.1970108514926414485698"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "6.0",
@@ -354,7 +365,8 @@
             "0.06314535998199744088768"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         }
       ],
       "U(4)": [
@@ -377,7 +389,8 @@
             "0.001277838183964742067384"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "1.5",
@@ -398,7 +411,8 @@
             "0.02958261907879203179292"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "3.0",
@@ -419,7 +433,8 @@
             "0.1341468877785090698136"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         },
         {
           "beta": "6.0",
@@ -440,7 +455,8 @@
             "0.09939522546084081560743"
           ],
           "certified_chain_k2_lt_u_over_b_lt_half": true,
-          "certified_rN_prime_pos": true
+          "certified_rN_prime_pos": true,
+          "szego_identity_verified": true
         }
       ]
     },

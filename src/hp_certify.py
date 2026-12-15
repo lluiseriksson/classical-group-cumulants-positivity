@@ -154,13 +154,18 @@ def iv_besseli_deriv_tables(max_k: int, x: mp.iv.mpf, scale: int = 1) -> Tuple[L
     return I[: max_k + 1], dI, ddI
 
 
-def iv_Z_derivs_UN(N: int, b: mp.iv.mpf) -> Tuple[mp.iv.mpf, mp.iv.mpf, mp.iv.mpf]:
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise RuntimeError(msg)
+
+
+def iv_Z_derivs_UN(N: int, b: mp.iv.mpf, shift_q: int = 0) -> Tuple[mp.iv.mpf, mp.iv.mpf, mp.iv.mpf]:
     if N == 0:
         return mp.iv.mpf(1), mp.iv.mpf(0), mp.iv.mpf(0)
-    I, dI, ddI = iv_besseli_deriv_tables(N, b, scale=1)
-    M = [[I[abs(j - k)] for k in range(N)] for j in range(N)]
-    dM = [[dI[abs(j - k)] for k in range(N)] for j in range(N)]
-    ddM = [[ddI[abs(j - k)] for k in range(N)] for j in range(N)]
+    I, dI, ddI = iv_besseli_deriv_tables(N + abs(shift_q) + 2, b, scale=1)
+    M = [[I[abs(j - k + shift_q)] for k in range(N)] for j in range(N)]
+    dM = [[dI[abs(j - k + shift_q)] for k in range(N)] for j in range(N)]
+    ddM = [[ddI[abs(j - k + shift_q)] for k in range(N)] for j in range(N)]
     return iv_det_with_derivs(M, dM, ddM)
 
 
@@ -217,7 +222,7 @@ def iv_Z_derivs_SUN(N: int, b: mp.iv.mpf, Q: int = 12) -> Tuple[mp.iv.mpf, mp.iv
     # Rigorous tail bound for |q| >= Q + 1 (we enforce Q >= N + int(float(b.b)*2) + 8)
     b_up = mp.mpf(b.b)
     m0 = Q + 1 - (N - 1)
-    assert m0 >= 2
+    require(m0 >= 2, "Verification check failed")
     # Standard upper bound: I_m(b) <= (b/2)^m / m! * exp(b^2 / (4*(m+1)))
     def I_upper(m: int) -> mp.mpf:
         return ((b_up / 2) ** m) / mp.factorial(m) * mp.exp((b_up * b_up) / (4 * (m + 1)))
@@ -229,7 +234,7 @@ def iv_Z_derivs_SUN(N: int, b: mp.iv.mpf, Q: int = 12) -> Tuple[mp.iv.mpf, mp.iv
     base2 = I_upper(m0 - 2)
     # Geometric ratio for N-th power when m increases by 1:
     rho = ((b_up / 2) / (m0 - 1)) ** N
-    assert rho < mp.mpf("0.1"), f"Increase Q: rho={rho}"
+    require(rho < mp.mpf("0.1"), f"Increase Q: rho={rho}")
     had = mp.mpf(N) ** (mp.mpf(N) / 2)
     geom = mp.mpf(2) / (mp.mpf(1) - rho)  # factor 2 for q > Q and q < -Q
     tail0 = geom * had * (base0 ** N) * mp.mpf("1.01")
@@ -282,8 +287,8 @@ def krawczyk_certify_complex_zero(
     inside_re = (K.real.a > B.real.a) and (K.real.b < B.real.b)
     inside_im = (K.imag.a > B.imag.a) and (K.imag.b < B.imag.b)
     strictly_off_axis = (B.real.a > 0) and (B.imag.a > 0)
-    assert inside_re and inside_im, f"Krawczyk containment failed: K={K}, B={B}"
-    assert strictly_off_axis, f"Zero box not strictly in first quadrant: B={B}"
+    require(inside_re and inside_im, f"Krawczyk containment failed: K={K}, B={B}")
+    require(strictly_off_axis, f"Zero box not strictly in first quadrant: B={B}")
     return {
         "re_interval": iv_str(K.real, 28),
         "im_interval": iv_str(K.imag, 28),
@@ -461,7 +466,7 @@ def build_hp_certificates() -> Dict[str, object]:
         z0, z1, z2 = fn(b_iv)
         u, k2 = iv_cumulants_1_2(z0, z1, z2)
         ratio = k2 / k2_0
-        assert k2.a > k2_0.b, f"Peak certification failed for {name}: {k2} vs {k2_0}"
+        require(k2.a > k2_0.b, f"Peak certification failed for {name}: {k2} vs {k2_0}")
         iv_peaks[name] = {
             "beta_witness": b_str,
             "kappa_2_0": mp.nstr(mp.mpf(k2_0.a), 5),
@@ -470,30 +475,28 @@ def build_hp_certificates() -> Dict[str, object]:
             "certified_exceeds_kappa_2_0": True,
         }
 
-    # A2. Theorem 2(a)-(b): Certified U(N) Verblunsky r_N, r_N' > 0, and kappa_2 < u_N/beta < 1/2
+    # A2. Theorem 2(a)-(b): Non-circular U(N) Verblunsky r_N = D_N^{(1)} / D_N and analytic r_N' > 0
     iv_un_ceiling = {}
     for N in [1, 2, 3, 4]:
         pts = []
         for b_str in ["0.5", "1.5", "3.0", "6.0"]:
             b_iv = mp.iv.mpf(b_str)
-            z0, z1, z2 = iv_Z_derivs_UN(N, b_iv)
+            z0, z1, z2 = iv_Z_derivs_UN(N, b_iv, shift_q=0)
+            q0, q1, _ = iv_Z_derivs_UN(N, b_iv, shift_q=1)
             u, k2 = iv_cumulants_1_2(z0, z1, z2)
             u_over_b = u / b_iv
             half = mp.iv.mpf("0.5")
-            # Also compute r_N(b) and r_N'(b) = (1 - r_N^2)*r_{N-1} - (N/b)*r_N
-            Dm, _, _ = iv_Z_derivs_UN(N - 1, b_iv)
-            Dp, _, _ = iv_Z_derivs_UN(N + 1, b_iv)
-            rN_sq = mp.iv.mpf(1) - (Dp * Dm) / (z0 * z0)
-            assert rN_sq.a > 0 and rN_sq.b < 1
-            rN = mp.iv.sqrt(rN_sq)
-            if N == 1:
-                rNm1 = mp.iv.mpf(1)
-            else:
-                Dm2, _, _ = iv_Z_derivs_UN(N - 2, b_iv)
-                rNm1 = mp.iv.sqrt(mp.iv.mpf(1) - (z0 * Dm2) / (Dm * Dm))
-            drN = (mp.iv.mpf(1) - rN_sq) * rNm1 - (N / b_iv) * rN
-            assert drN.a > 0, f"r_N'(b) > 0 failed for U({N}) at b={b_str}: {drN}"
-            assert k2.b < u_over_b.a and u_over_b.b < half.a
+            # Direct non-circular Verblunsky coefficient and analytic quotient derivative:
+            rN = q0 / z0
+            drN = (q1 * z0 - q0 * z1) / (z0 * z0)
+            # Independent check against Szego identity 1 - r_N^2 == D_{N+1} D_{N-1} / D_N^2:
+            Dm, _, _ = iv_Z_derivs_UN(N - 1, b_iv, shift_q=0)
+            Dp, _, _ = iv_Z_derivs_UN(N + 1, b_iv, shift_q=0)
+            szego_res = (mp.iv.mpf(1) - rN * rN) - (Dp * Dm) / (z0 * z0)
+            require(szego_res.a <= 0 <= szego_res.b and mp.mpf(abs(szego_res).b) < mp.mpf("1e-45"), f"Szego residual too large for U({N}) at {b_str}")
+            require(rN.a > 0 and rN.b < 1, f"0 < r_N < 1 failed for U({N}) at b={b_str}")
+            require(drN.a > 0, f"r_N'(b) > 0 failed for U({N}) at b={b_str}: {drN}")
+            require(k2.b < u_over_b.a and u_over_b.b < half.a, f"Ceiling chain failed for U({N}) at b={b_str}")
             pts.append({
                 "beta": b_str,
                 "kappa_2": iv_str(k2, 22),
@@ -502,6 +505,7 @@ def build_hp_certificates() -> Dict[str, object]:
                 "r_N_prime": iv_str(drN, 22),
                 "certified_chain_k2_lt_u_over_b_lt_half": True,
                 "certified_rN_prime_pos": True,
+                "szego_identity_verified": True,
             })
         iv_un_ceiling[f"U({N})"] = pts
 
@@ -515,8 +519,8 @@ def build_hp_certificates() -> Dict[str, object]:
         lhs = k2_so + k2_sp
         rhs = 4 * k2_u
         diff = lhs - rhs
-        assert diff.a <= 0 <= diff.b and abs(diff).b < mp.mpf("1e-50")
-        assert k2_so.a > 1 and k2_sp.b < 1 and rhs.b < 2
+        require(diff.a <= 0 <= diff.b and mp.mpf(abs(diff).b) < mp.mpf("1e-50"), "Dual sum residual failed")
+        require(k2_so.a > 1 and k2_sp.b < 1 and rhs.b < 2, "Dual sum inequalities failed")
         iv_dual_sum[f"n={n}_SO({2*n+2})_Sp({n})_U({2*n+1})"] = {
             "t_witness": t_str,
             "kappa_2_SO": iv_str(k2_so, 22),

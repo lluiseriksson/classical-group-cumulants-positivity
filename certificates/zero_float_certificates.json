@@ -183,24 +183,42 @@
     "cylindrical_toda": {
       "U(1)": {
         "toda_identity_degree": 10,
+        "szego_direct_degree": 12,
+        "r_N_leading_degree": 1,
+        "r_N_leading_coeff": "1/2",
         "r_N_squared_leading_degree": 2,
         "r_N_squared_leading_coeff": "1/4",
-        "exact": true
+        "exact": true,
+        "dPII_verified_to_degree": 11,
+        "ablowitz_ladik_verified_to_degree": 10
       },
       "U(2)": {
         "toda_identity_degree": 10,
+        "szego_direct_degree": 12,
+        "r_N_leading_degree": 2,
+        "r_N_leading_coeff": "1/8",
         "r_N_squared_leading_degree": 4,
         "r_N_squared_leading_coeff": "1/64",
-        "exact": true
+        "exact": true,
+        "dPII_verified_to_degree": 11,
+        "ablowitz_ladik_verified_to_degree": 10
       },
       "U(3)": {
         "toda_identity_degree": 10,
+        "szego_direct_degree": 12,
+        "r_N_leading_degree": 3,
+        "r_N_leading_coeff": "1/48",
         "r_N_squared_leading_degree": 6,
         "r_N_squared_leading_coeff": "1/2304",
-        "exact": true
+        "exact": true,
+        "dPII_verified_to_degree": 11,
+        "ablowitz_ladik_verified_to_degree": 10
       },
       "U(4)": {
         "toda_identity_degree": 10,
+        "szego_direct_degree": 12,
+        "r_N_leading_degree": 4,
+        "r_N_leading_coeff": "1/384",
         "r_N_squared_leading_degree": 8,
         "r_N_squared_leading_coeff": "1/147456",
         "exact": true

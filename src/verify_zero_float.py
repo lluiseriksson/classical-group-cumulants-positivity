@@ -244,11 +244,16 @@ def poly_det(mat: List[List[Poly]], deg: int) -> Poly:
 # Exact Classical-Group Partition Function Series Z_G(beta) in Q[beta]/(beta^{deg+1})
 # ---------------------------------------------------------------------------
 
-def series_Z_UN(N: int, deg: int, scale: Fraction = Fraction(1)) -> Poly:
+def require(cond: bool, msg: str) -> None:
+    if not cond:
+        raise RuntimeError(msg)
+
+
+def series_Z_UN(N: int, deg: int, scale: Fraction = Fraction(1), shift_q: int = 0) -> Poly:
     if N == 0:
         return poly_const(Fraction(1), deg)
-    I_tab = [poly_besseli(k, deg, scale) for k in range(N)]
-    mat = [[I_tab[abs(j - k)] for k in range(N)] for j in range(N)]
+    I_tab = [poly_besseli(k, deg, scale) for k in range(N + abs(shift_q) + 2)]
+    mat = [[I_tab[abs(j - k + shift_q)] for k in range(N)] for j in range(N)]
     return poly_det(mat, deg)
 
 
@@ -364,18 +369,18 @@ def audit_zero_float_ast(source_path: Path) -> Tuple[int, int, int]:
 
 def build_certificates() -> Dict[str, object]:
     ast_tuple = audit_zero_float_ast(Path(__file__))
-    assert ast_tuple == (0, 0, 0), f"AST zero-float audit failed: {ast_tuple}"
+    require(ast_tuple == (0, 0, 0), f"AST zero-float audit failed: {ast_tuple}")
 
     # 1. Theorem 1: Exact leading non-Gaussian cumulants across all 5 classical families
     thm1_UN = {}
     for N in [1, 2, 3, 4]:
         deg = 2 * N + 2
         ks = exact_cumulants(series_Z_UN(N, deg))
-        assert ks[2] == Fraction(1, 2)
+        require(ks[2] == Fraction(1, 2), "Verification check failed")
         for j in range(3, 2 * N + 2):
-            assert ks[j] == 0, f"U({N}) k_{j} = {ks[j]}"
+            require(ks[j] == 0, f"U({N}) k_{j} = {ks[j]}")
         expected = -Fraction(binom(2 * N + 2, N + 1), 2 ** (2 * N + 2))
-        assert ks[2 * N + 2] == expected, f"U({N}) k_{2*N+2} mismatch"
+        require(ks[2 * N + 2] == expected, f"U({N}) k_{2*N+2} mismatch")
         thm1_UN[f"U({N})"] = {
             "degree": 2 * N + 2,
             "kappa_2": frac_str(ks[2]),
@@ -387,10 +392,10 @@ def build_certificates() -> Dict[str, object]:
     for n in [1, 2, 3]:
         deg = 2 * n + 2
         ks = exact_cumulants(series_Z_Spn(n, deg))
-        assert ks[2] == Fraction(1)
+        require(ks[2] == Fraction(1), "Verification check failed")
         for j in range(3, 2 * n + 2):
-            assert ks[j] == 0
-        assert ks[2 * n + 2] == Fraction(-1)
+            require(ks[j] == 0, "Verification check failed")
+        require(ks[2 * n + 2] == Fraction(-1), "Verification check failed")
         thm1_Spn[f"Sp({n})"] = {
             "degree": 2 * n + 2,
             "kappa_2": frac_str(ks[2]),
@@ -402,11 +407,11 @@ def build_certificates() -> Dict[str, object]:
     for N in [1, 2, 3, 4]:
         deg = 2 * N + 2
         ks = exact_cumulants(series_Z_ON(N, deg))
-        assert ks[2] == Fraction(1)
+        require(ks[2] == Fraction(1), "Verification check failed")
         for j in range(3, 2 * N + 2):
-            assert ks[j] == 0
+            require(ks[j] == 0, "Verification check failed")
         expected = Fraction(-catalan(N + 1))
-        assert ks[2 * N + 2] == expected
+        require(ks[2 * N + 2] == expected, "Verification check failed")
         thm1_ON[f"O({N})"] = {
             "degree": 2 * N + 2,
             "kappa_2": frac_str(ks[2]),
@@ -419,12 +424,12 @@ def build_certificates() -> Dict[str, object]:
     for N in [3, 4, 5, 6]:
         deg = N + 2
         ks = exact_cumulants(series_Z_SON(N, deg))
-        assert ks[2] == Fraction(1)
+        require(ks[2] == Fraction(1), "Verification check failed")
         for j in range(3, N):
-            assert ks[j] == 0
-        assert ks[N] == Fraction(1)
-        assert ks[N + 1] == 0
-        assert ks[N + 2] == Fraction(-(N + 1))
+            require(ks[j] == 0, "Verification check failed")
+        require(ks[N] == Fraction(1), "Verification check failed")
+        require(ks[N + 1] == 0, "Verification check failed")
+        require(ks[N + 2] == Fraction(-(N + 1)), "Verification check failed")
         thm1_SON[f"SO({N})"] = {
             "kappa_2": frac_str(ks[2]),
             "kappa_N_degree": N,
@@ -438,18 +443,18 @@ def build_certificates() -> Dict[str, object]:
     # Verify exact identity SU(2) == Sp(1) to degree 8
     z_su2 = series_Z_SUN(2, 8)
     z_sp1 = series_Z_Spn(1, 8)
-    assert z_su2 == z_sp1
+    require(z_su2 == z_sp1, "Verification check failed")
     for N in [3, 4, 5, 6]:
         deg = N + 2
         ks = exact_cumulants(series_Z_SUN(N, deg))
-        assert ks[2] == Fraction(1, 2)
+        require(ks[2] == Fraction(1, 2), "Verification check failed")
         for j in range(3, N):
-            assert ks[j] == 0
+            require(ks[j] == 0, "Verification check failed")
         exp_N = Fraction(1, 2 ** (N - 1))
         exp_N2 = -Fraction(N + 2, 2 ** (N + 1))
-        assert ks[N] == exp_N
-        assert ks[N + 1] == 0
-        assert ks[N + 2] == exp_N2
+        require(ks[N] == exp_N, "Verification check failed")
+        require(ks[N + 1] == 0, "Verification check failed")
+        require(ks[N + 2] == exp_N2, "Verification check failed")
         thm1_SUN[f"SU({N})"] = {
             "kappa_2": frac_str(ks[2]),
             "kappa_N_degree": N,
@@ -465,17 +470,19 @@ def build_certificates() -> Dict[str, object]:
     for m in [1, 2, 3]:
         lhs_even = series_Z_UN(2 * m, deg_f, scale=Fraction(2))
         rhs_even = poly_mul(series_Z_SO_odd(m, deg_f, sign=1), series_Z_SO_odd(m, deg_f, sign=-1))
-        assert lhs_even == rhs_even
+        require(lhs_even == rhs_even, "Verification check failed")
         factorizations[f"U({2*m})(2t)=SO({2*m+1})(t)*SO({2*m+1})(-t)"] = {"verified_to_degree": deg_f, "exact": True}
 
         lhs_odd = series_Z_UN(2 * m - 1, deg_f, scale=Fraction(2))
         rhs_odd = poly_mul(series_Z_SO_even(m, deg_f), series_Z_Spn(m - 1, deg_f))
-        assert lhs_odd == rhs_odd
+        require(lhs_odd == rhs_odd, "Verification check failed")
         factorizations[f"U({2*m-1})(2t)=SO({2*m})(t)*Sp({m-1})(t)"] = {"verified_to_degree": deg_f, "exact": True}
 
-    # 3. Theorem 2: Cylindrical Bessel-Toda & Ablowitz-Ladik / dPII Series Identities
+    # 3. Theorem 2: Cylindrical Bessel-Toda, Szego, Discrete Painleve II, and Ablowitz-Ladik Series Identities
     deg_t = 12
     D = [series_Z_UN(N, deg_t) for N in range(6)]
+    D1 = [poly_const(Fraction(1), deg_t)] + [series_Z_UN(N, deg_t, shift_q=1) for N in range(1, 5)]
+    r_ser = [poly_const(Fraction(1), deg_t)] + [poly_div(D1[N], D[N]) for N in range(1, 5)]
     toda_checks = {}
     for N in [1, 2, 3, 4]:
         DN = D[N]
@@ -487,20 +494,38 @@ def build_certificates() -> Dict[str, object]:
             poly_mul(DN, dDN),
         )
         rhs = poly_shift_up(poly_mul(D[N + 1], D[N - 1]), 1)
-        # Valid through degree deg_t - 1 (since ddDN loses 2 degrees, multiplied by beta loses 1)
-        assert lhs[: deg_t - 1] == rhs[: deg_t - 1]
-        # Leading coefficient of r_N(beta)^2 = 1 - D_{N+1} D_{N-1} / D_N^2
-        r2 = poly_sub(poly_const(Fraction(1), deg_t), poly_div(poly_mul(D[N + 1], D[N - 1]), poly_mul(DN, DN)))
-        for j in range(2 * N):
-            assert r2[j] == 0
-        expected_r2_lead = Fraction(1, (2 ** (2 * N)) * (fact(N) ** 2))
-        assert r2[2 * N] == expected_r2_lead
-        toda_checks[f"U({N})"] = {
+        require(lhs[: deg_t - 1] == rhs[: deg_t - 1], f"Toda identity failed for U({N})")
+        # Direct non-circular Szego check: r_N^2 == 1 - D_{N+1} D_{N-1} / D_N^2 where r_N = D_N^{(1)} / D_N
+        rN = r_ser[N]
+        rN_sq_direct = poly_mul(rN, rN)
+        r2_toda = poly_sub(poly_const(Fraction(1), deg_t), poly_div(poly_mul(D[N + 1], D[N - 1]), poly_mul(DN, DN)))
+        require(rN_sq_direct == r2_toda, f"Szego identity failed for U({N})")
+        for j in range(N):
+            require(rN[j] == 0, f"r_{N} nonzero below degree {N}")
+        expected_r_lead = Fraction(1, (2 ** N) * fact(N))
+        require(rN[N] == expected_r_lead, f"r_{N} leading coeff mismatch")
+        entry = {
             "toda_identity_degree": deg_t - 2,
+            "szego_direct_degree": deg_t,
+            "r_N_leading_degree": N,
+            "r_N_leading_coeff": frac_str(rN[N]),
             "r_N_squared_leading_degree": 2 * N,
-            "r_N_squared_leading_coeff": frac_str(r2[2 * N]),
+            "r_N_squared_leading_coeff": frac_str(r2_toda[2 * N]),
             "exact": True,
         }
+        if N <= 3:
+            # Verify discrete Painleve II: (beta/2)*(1 - r_N^2)*(r_{N+1} + r_{N-1}) == N * r_N
+            omr2 = poly_sub(poly_const(Fraction(1), deg_t), rN_sq_direct)
+            dPII_lhs = poly_scale(poly_shift_up(poly_mul(omr2, poly_add(r_ser[N + 1], r_ser[N - 1])), 1), Fraction(1, 2))
+            dPII_rhs = poly_scale(rN, Fraction(N))
+            require(dPII_lhs[:deg_t] == dPII_rhs[:deg_t], f"dPII failed for U({N})")
+            # Verify Ablowitz-Ladik: r_N' == (1/2)*(1 - r_N^2)*(r_{N-1} - r_{N+1})
+            al_lhs = poly_deriv(rN)
+            al_rhs = poly_scale(poly_mul(omr2, poly_sub(r_ser[N - 1], r_ser[N + 1])), Fraction(1, 2))
+            require(al_lhs[: deg_t - 1] == al_rhs[: deg_t - 1], f"Ablowitz-Ladik failed for U({N})")
+            entry["dPII_verified_to_degree"] = deg_t - 1
+            entry["ablowitz_ladik_verified_to_degree"] = deg_t - 2
+        toda_checks[f"U({N})"] = entry
 
     # Verify Riccati ODE for r_nu(x) = I_{nu+1}(x)/I_nu(x) for nu = 0, 1, 2
     riccati_checks = {}
@@ -517,9 +542,9 @@ def build_certificates() -> Dict[str, object]:
             poly_shift_up(poly_sub(poly_const(Fraction(1), deg_r), poly_mul(r_nu, r_nu)), 1),
             poly_scale(r_nu, Fraction(2 * nu + 1)),
         )
-        assert lhs[: deg_r] == rhs[: deg_r]
+        require(lhs[: deg_r] == rhs[: deg_r], "Verification check failed")
         expected_ddr_x = -Fraction(3, 4 * ((nu + 1) ** 2) * (nu + 2))
-        assert ddr[0] == 0 and ddr[1] == expected_ddr_x
+        require(ddr[0] == 0 and ddr[1] == expected_ddr_x, "Verification check failed")
         riccati_checks[f"nu={nu}"] = {
             "riccati_degree": deg_r - 1,
             "r_dd_linear_coeff": frac_str(ddr[1]),
@@ -533,7 +558,7 @@ def build_certificates() -> Dict[str, object]:
         out = poly_zero(len(poly) - 1)
         for k, c in enumerate(poly):
             if k % 2 == 1:
-                assert c == 0, f"Expected even series, got nonzero odd coeff at {k}"
+                require(c == 0, f"Expected even series, got nonzero odd coeff at {k}")
             else:
                 out[k] = -c if ((k // 2) % 2 == 1) else c
         return out
@@ -543,7 +568,7 @@ def build_certificates() -> Dict[str, object]:
     J1_r = poly_besselj(1, deg_q, Fraction(1))
     z_u2_ir = eval_imag_even(series_Z_UN(2, deg_q))
     rhs_u2 = poly_add(poly_mul(J0_r, J0_r), poly_mul(J1_r, J1_r))
-    assert z_u2_ir == rhs_u2
+    require(z_u2_ir == rhs_u2, "Verification check failed")
 
     # O(2)(ir) == (1 + J0(2r)) / 2
     J0_2r = poly_besselj(0, deg_q + 4, Fraction(2))
@@ -551,7 +576,7 @@ def build_certificates() -> Dict[str, object]:
     J2_2r = poly_besselj(2, deg_q + 4, Fraction(2))
     z_o2_ir = eval_imag_even(series_Z_ON(2, deg_q))
     rhs_o2 = poly_scale(poly_add(poly_const(Fraction(1), deg_q), J0_2r[: deg_q + 1]), Fraction(1, 2))
-    assert z_o2_ir == rhs_o2
+    require(z_o2_ir == rhs_o2, "Verification check failed")
 
     # SO(4)(ir) == 2 J0(2r)^2 - (1/r) J0(2r) J1(2r) + 2 J1(2r)^2
     z_so4_ir = eval_imag_even(series_Z_SON(4, deg_q))
@@ -563,7 +588,7 @@ def build_certificates() -> Dict[str, object]:
         ),
         poly_scale(poly_mul(J1_2r[: deg_q + 1], J1_2r[: deg_q + 1]), Fraction(2)),
     )
-    assert z_so4_ir == rhs_so4
+    require(z_so4_ir == rhs_so4, "Verification check failed")
 
     # Sp(2)(ir) == (4/r^2) * (J1(2r)^2 - (3/(2r)) J1(2r) J2(2r) + J2(2r)^2)
     z_sp2_ir = eval_imag_even(series_Z_Spn(2, deg_q))
@@ -575,7 +600,7 @@ def build_certificates() -> Dict[str, object]:
         j2_sq,
     )
     rhs_sp2 = poly_scale(poly_shift_down(inner_sp2, 2)[: deg_q + 1], Fraction(4))
-    assert z_sp2_ir == rhs_sp2
+    require(z_sp2_ir == rhs_sp2, "Verification check failed")
 
     # 5. Theorem 4: Exact Morse-Bott Codimension Table (m = 1..6)
     morse_bott = []
@@ -584,10 +609,10 @@ def build_certificates() -> Dict[str, object]:
         sp_dim, sp_gr = 2 * m * (4 * m + 1), 4 * m * m
         so4_dim, so4_gr = 2 * m * (4 * m - 1), 4 * m * m
         o2_dim, o2_gr = m * (2 * m - 1), m * m
-        assert (u_dim - u_gr) == 2 * (m * m)
-        assert (sp_dim - sp_gr) == 2 * (2 * m * m + m)
-        assert (so4_dim - so4_gr) == 2 * (2 * m * m - m)
-        assert (o2_dim - o2_gr) == m * (m - 1)
+        require((u_dim - u_gr) == 2 * (m * m), "Verification check failed")
+        require((sp_dim - sp_gr) == 2 * (2 * m * m + m), "Verification check failed")
+        require((so4_dim - so4_gr) == 2 * (2 * m * m - m), "Verification check failed")
+        require((o2_dim - o2_gr) == m * (m - 1), "Verification check failed")
         morse_bott.append({
             "m": m,
             "U(2m)_decay_exp": m * m,
