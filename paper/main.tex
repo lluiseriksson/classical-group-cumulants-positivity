@@ -1,0 +1,523 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage[hidelinks,
+  pdftitle={Exact Leading Non-Gaussian Cumulants, Verblunsky Susceptibility Ceilings, and Imaginary-Axis Positivity for Classical-Group Single-Plaquette Wilson Measures},
+  pdfauthor={Lluis Eriksson}
+]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\sgn}{sgn}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Haar}{\mathrm{d}U}
+
+\title{Exact Leading Non-Gaussian Cumulants, Verblunsky Susceptibility Ceilings, and Imaginary-Axis Positivity for Classical-Group Single-Plaquette Wilson Measures}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We analyze the single-plaquette Wilson and Gross--Witten--Wadia partition functions $Z_G(\beta) = \int_G \exp(\beta \RePart \Tr U)\,\Haar$ across the five classical compact Lie group families $\mathrm{U}(N)$, $\mathrm{Sp}(n)$, $\mathrm{O}(N)$, $\mathrm{SO}(N)$, and $\mathrm{SU}(N)$, focusing on the role of the determinant constraint $\det U = 1$ in governing cumulant signs, susceptibility monotonicity, and imaginary-axis zeros. First, using Schur-function orthogonality and hook-length counting of standard Young tableaux, we establish exact closed-form formulas for the leading non-Gaussian cumulants at $\beta = 0$ for all ranks: $\kappa_{2N+2}^{\mathrm{U}(N)}(0) = -2^{-(2N+2)}\binom{2N+2}{N+1}$, $\kappa_{2n+2}^{\mathrm{Sp}(n)}(0) = -1$, and $\kappa_{2N+2}^{\mathrm{O}(N)}(0) = -C_{N+1}$ (the negative $(N+1)$-th Catalan number), whereas $\kappa_N^{\mathrm{SO}(N)}(0) = +1$, $\kappa_{N+2}^{\mathrm{SO}(N)}(0) = -(N+1)$ and $\kappa_N^{\mathrm{SU}(N)}(0) = +2^{1-N}$, $\kappa_{N+2}^{\mathrm{SU}(N)}(0) = -2^{-N-1}(N+2)$ for every $N \ge 3$. Consequently, every $\mathrm{SO}(N)$ and $\mathrm{SU}(N)$ with $N \ge 3$ violates Griffiths--Hurst--Sherman (GHS) concavity on an open interval $(0,\varepsilon_G)$ and attains a strict interior susceptibility maximum $\kappa_2^G(\beta_*) > \kappa_2^G(0)$. Second, from the coupled discrete Painlev\'e II and Ablowitz--Ladik--Toda equations for the $\mathrm{U}(N)$ Verblunsky coefficients $r_N(\beta) = \langle \det U \rangle_{\mathrm{U}(N),\beta}$, we give an inductive differential-inequality proof that $0 < r_N(\beta) < 1$, $r_N'(\beta) > 0$, and $r_{N-1}(\beta) > r_{N+1}(\beta)$ for all $N \ge 1$ and $\beta > 0$. This yields the global susceptibility ceiling $\kappa_2^{\mathrm{U}(N)}(\beta) < \kappa_1^{\mathrm{U}(N)}(\beta)/\beta < \frac{1}{2} = \kappa_2^{\mathrm{U}(N)}(0)$ for all $N \ge 1$ and $\beta > 0$ (precluding any interior susceptibility peak), the dual-group sum law $\kappa_2^{\mathrm{SO}(2n+2)}(t) + \kappa_2^{\mathrm{Sp}(n)}(t) = 4\kappa_2^{\mathrm{U}(2n+1)}(2t) < 2$, and a self-contained Bessel--Riccati proof of global GHS concavity $\kappa_3^G(\beta) < 0$ for $\mathrm{O}(1)$, $\mathrm{U}(1)\cong\mathrm{SO}(2)$, and $\mathrm{SU}(2)\cong\mathrm{Sp}(1)$. Third, via centrosymmetric Toeplitz block-diagonalization, exact Bessel quadratic forms, and alternating-series bounds, we prove $Z_{\mathrm{U}(2m)}(ir) = |Z_{\mathrm{SO}(2m+1)}(ir/2)|^2 \ge 0$ for all $m \ge 1$ and strict positivity $Z_G(ir) > 0$ for all $r \in \R$ (zero imaginary-axis zeros) for $\mathrm{U}(2)$, $\mathrm{O}(2)$, $\mathrm{SO}(4)$, and $\mathrm{Sp}(2)$, demonstrating via Krawczyk-certified off-axis zeros that the Lee--Yang imaginary-axis zero property and GHS susceptibility monotonicity decouple completely for matrix spins. Fourth, we classify the large-$r$ imaginary-axis behavior across $\mathrm{U}(N)$, $\mathrm{Sp}(n)$, $\mathrm{SO}(2n)$, and $\mathrm{O}(N)$ via Morse--Bott stationary phase on balanced versus unbalanced involutive Grassmannians. All algebraic, combinatorial, and sum-of-squares core steps are formalized in pure-\texttt{Init} Lean 4.36.0 (32 axiom-clean theorems) alongside zero-float exact rational series certificates and 65-digit interval enclosures.
+\end{abstract}
+
+\section{Introduction}
+
+For a compact classical matrix group $G \subset \mathrm{U}(d)$ equipped with its normalized Haar measure $\Haar$, the single-plaquette Wilson (Gross--Witten--Wadia) partition function \cite{gross_witten_1980,wadia_1980} is the entire function
+\begin{equation}\label{eq:Z_def}
+Z_G(\beta) := \int_G \exp\bigl(\beta \RePart \Tr U\bigr)\,\Haar, \qquad \beta \in \C,
+\end{equation}
+where we follow the standard fundamental representation convention: $\mathrm{U}(N)$ and $\mathrm{SU}(N)$ act on $\C^N$, $\mathrm{O}(N)$ and $\mathrm{SO}(N)$ act on $\R^N$, and $\mathrm{Sp}(n) = \mathrm{USp}(2n)$ acts on $\C^{2n}$ (so $\Tr U = 2\sum_{j=1}^n \cos\theta_j \in \R$ on $\mathrm{Sp}(n)$). For real coupling $\beta > 0$, the probability measure $\mathrm{d}\mu_{G,\beta}(U) = Z_G(\beta)^{-1} \exp(\beta \RePart\Tr U)\,\Haar$ generates the cumulants of the single-plaquette observable $X_G(U) := \RePart \Tr U$:
+\begin{equation}\label{eq:cumulants_def}
+\kappa_k^G(\beta) := \frac{\mathrm{d}^k}{\mathrm{d}\beta^k} \ln Z_G(\beta) \qquad (k \ge 1).
+\end{equation}
+In particular, $u_G(\beta) := \kappa_1^G(\beta) = \langle X_G \rangle_{G,\beta}$ is the mean plaquette, $\kappa_2^G(\beta) = \Var_{G,\beta}(X_G) > 0$ is the plaquette susceptibility (proportional to the specific heat divided by $\beta^2$), and $\kappa_3^G(\beta) = u_G''(\beta) = (\kappa_2^G)'(\beta)$ governs convexity or concavity of the magnetization curve $u_G(\beta)$ and monotonicity of the susceptibility.
+
+In classical statistical mechanics, two structural properties of Ising and $O(n)$ spin models are closely linked: the Griffiths--Hurst--Sherman (GHS) concavity inequality $\kappa_3(\beta) \le 0$ for $\beta > 0$ \cite{ghs_1970,dunlop_newman_1975}, and the Lee--Yang property that all complex zeros of $Z(\beta)$ lie on the imaginary axis $i\R$, which in turn implies $\kappa_4(0) \le 0$ and related cumulant bounds \cite{newman_1975}. For non-Abelian compact matrix groups, however, the interplay among representation-theoretic invariants, integrable hierarchies, GHS concavity, susceptibility peaks, and complex zeros exhibits sharp structural transitions controlled by the determinant character $\det U$.
+
+This paper establishes four self-contained theorems characterizing these phenomena across all five classical compact Lie group families $\mathrm{U}(N)$, $\mathrm{Sp}(n)$, $\mathrm{O}(N)$, $\mathrm{SO}(N)$, and $\mathrm{SU}(N)$:
+\begin{enumerate}
+\item \textbf{Exact leading non-Gaussian cumulants and $\det U = 1$ GHS breakdown (Theorem~\ref{thm:cumulants}).} Using Schur-function orthogonality \cite{diaconis_shahshahani_1994,rains_1998,macdonald_1995} and hook-length counting of standard Young tableaux, we determine the exact first non-Gaussian cumulant at $\beta = 0$ for every classical family and every rank (and the exact second non-Gaussian cumulant for $\mathrm{SO}(N)$ and $\mathrm{SU}(N)$, $N \ge 3$). While $\mathrm{U}(N)$, $\mathrm{Sp}(n)$, and $\mathrm{O}(N)$ all have strictly negative first non-Gaussian cumulants (with $\kappa_{2N+2}^{\mathrm{O}(N)}(0) = -C_{N+1}$, the negative $(N+1)$-th Catalan number), the baryon/volume-form invariant $\det U = 1$ on $\mathrm{SO}(N)$ and $\mathrm{SU}(N)$ ($N \ge 3$) produces a strictly positive cumulant at degree $N$ ($\kappa_N^{\mathrm{SO}(N)}(0) = +1$, $\kappa_N^{\mathrm{SU}(N)}(0) = +2^{1-N}$). As an immediate consequence (Corollary~\ref{cor:peak}), every $\mathrm{SO}(N)$ and $\mathrm{SU}(N)$ with $N \ge 3$ violates GHS concavity near $\beta = 0$ and possesses a strict interior susceptibility maximum $\kappa_2^G(\beta_*) > \kappa_2^G(0)$.
+
+\item \textbf{All-$N$, all-$\beta > 0$ Verblunsky monotonicity, $\mathrm{U}(N)$ susceptibility ceiling, and rank-one global GHS concavity (Theorem~\ref{thm:verblunsky}).} For $\mathrm{U}(N)$, the Toeplitz determinant $D_N(\beta) = Z_{\mathrm{U}(N)}(\beta) = \det[I_{j-k}(\beta)]_{0 \le j,k < N}$ obeys the cylindrical Bessel--Toda equation and its Verblunsky reflection coefficients $r_N(\beta) = (-1)^N \Phi_N(0;\beta) = \langle \det U \rangle_{\mathrm{U}(N),\beta}$ obey the coupled discrete Painlev\'e II and Ablowitz--Ladik system \cite{periwal_shevitz_1990,hisakado_1996,tracy_widom_1999,simon_2005}. By a short inductive differential-inequality argument, we prove $0 < r_N(\beta) < 1$, $r_N'(\beta) > 0$, and $r_{N-1}(\beta) > r_{N+1}(\beta)$ for every $N \ge 1$ and $\beta > 0$. Integrating the Toda equation in Cauchy--Euler form yields the global strict sub-linearity and susceptibility ceiling $\kappa_2^{\mathrm{U}(N)}(\beta) < \kappa_1^{\mathrm{U}(N)}(\beta)/\beta < \frac{1}{2} = \kappa_2^{\mathrm{U}(N)}(0)$ for all $N \ge 1$ and $\beta > 0$, proving that $\beta = 0$ is the unique global maximum of $\kappa_2^{\mathrm{U}(N)}$. Via the Baik--Rains odd-rank factorization $Z_{\mathrm{U}(2n+1)}(2t) = Z_{\mathrm{SO}(2n+2)}(t) Z_{\mathrm{Sp}(n)}(t)$, we deduce the exact dual-group sum law $\kappa_2^{\mathrm{SO}(2n+2)}(t) + \kappa_2^{\mathrm{Sp}(n)}(t) = 4\kappa_2^{\mathrm{U}(2n+1)}(2t) < 2$, forcing $\kappa_2^{\mathrm{Sp}(n)}(t) < 1$ across the entire $\mathrm{SO}(2n+2)$ susceptibility peak window. We also give a self-contained five-line Bessel--Riccati proof that $r_\nu''(x) < 0$ for all $\nu \ge 0$ and $x > 0$ (recovering Simpson--Spector \cite{simpson_spector_1984}), establishing global strict GHS concavity $\kappa_3^G(\beta) < 0$ for $\mathrm{O}(1)$, $\mathrm{U}(1)\cong\mathrm{SO}(2)$, and $\mathrm{SU}(2)\cong\mathrm{Sp}(1)$.
+
+\item \textbf{Imaginary-axis positivity, Bessel quadratic forms, and Lee--Yang/GHS decoupling (Theorem~\ref{thm:imag_pos}).} Using centrosymmetric block-diagonalization of the $2m \times 2m$ Toeplitz matrix $[I_{j-k}(2t)]$, we derive $Z_{\mathrm{U}(2m)}(2t) = Z_{\mathrm{SO}(2m+1)}(t)\allowbreak Z_{\mathrm{SO}(2m+1)}(-t)$, which gives $Z_{\mathrm{U}(2m)}(ir) = \allowbreak |Z_{\mathrm{SO}(2m+1)}(ir/2)|^2 \ge 0$ for all $m \ge 1$ and $r \in \R$. For the four low-rank groups $\mathrm{U}(2)$, $\mathrm{O}(2)$, $\mathrm{SO}(4)$, and $\mathrm{Sp}(2)$, we prove strict positivity $Z_G(ir) > 0$ for all $r \in \R$ via explicit Bessel quadratic forms and a Leibniz alternating-series bound on $(0, 3/2]$, showing that none of these four groups has any imaginary-axis zero. Combining this with Krawczyk-certified off-axis complex zeros in the first quadrant proves that the Lee--Yang imaginary-axis property and GHS/susceptibility monotonicity decouple completely for classical matrix groups.
+
+\item \textbf{Morse--Bott imaginary-axis asymptotic parity classification (Theorem~\ref{thm:morse_bott}).} Computing the exact Hessian $\Hess_U(\RePart \Tr U)(X,X) = -\Tr(A^*A) + \Tr(D^*D)$ on involutive Grassmannians $\mathcal{M}_{p,q} = \{U \in G : U^2 = I,\, \mathrm{mult}(\pm 1) = (p,q)\}$, we show that balanced groups ($\mathrm{U}(2m)$, $\mathrm{Sp}(2m)$, $\mathrm{SO}(4m)$, $\mathrm{O}(2m)$) admit a unique maximal-dimension critical manifold with $\Tr U = 0$ and zero Hessian signature $n_+ = n_- = d_\perp/2$, producing strictly positive non-oscillatory decay $Z_G(ir) \sim C_G r^{-d_\perp/2}$ as $r \to \infty$ (hence at most finitely many imaginary-axis zeros), whereas unbalanced groups ($\mathrm{U}(2m+1)$, $\mathrm{Sp}(2m+1)$, $\mathrm{SO}(4m+2)$, $\mathrm{O}(2m+1)$) have a conjugate pair of maximal critical manifolds with $\Tr U = \pm c_G \ne 0$, forcing oscillatory cosine asymptotics and infinitely many imaginary-axis zeros.
+\end{enumerate}
+
+The paper is organized as follows. Section~\ref{sec:prelim} recalls the exact Weyl--Heine Toeplitz and Hankel determinant representations. Sections~\ref{sec:thm1}--\ref{sec:thm4} present the proofs of Theorems~\ref{thm:cumulants}--\ref{thm:morse_bott}. Section~\ref{sec:verification} summarizes our four-layer computational and formal verification architecture (exact zero-float rational power series, 65-digit outward-rounded interval enclosures separated from pointwise diagnostics, automated test suite, and 32 pure-\texttt{Init} Lean 4.36.0 theorems) and presents quantitative tables and Figure~\ref{fig:dichotomy}.
+
+\section{Preliminaries: Weyl--Heine Determinant Representations}\label{sec:prelim}
+
+Let $I_k(z) = \sum_{m=0}^\infty \frac{(z/2)^{|k|+2m}}{m!(|k|+m)!}$ and $J_k(x) = \sum_{m=0}^\infty \frac{(-1)^m (x/2)^{k+2m}}{m!(k+m)!}$ ($k \ge 0$, $J_{-k}(x) = (-1)^k J_k(x)$) denote the modified and ordinary Bessel functions of the first kind, linked by $I_k(ix) = i^k J_k(x)$ and $I_{-k}(z) = I_k(z)$. By the Weyl integration formula and the Heine--Andr\'eief identity (see \cite{bars_green_1979,brower_rossi_tan_1981,rains_1998,baik_rains_2001}), the single-plaquette partition functions \eqref{eq:Z_def} admit the following exact determinant expressions for all $\beta \in \C$:
+\begin{align}
+Z_{\mathrm{U}(N)}(\beta) &= D_N(\beta) := \det\bigl[I_{j-k}(\beta)\bigr]_{0 \le j,k < N} \qquad (N \ge 1,\; D_0 \equiv 1), \label{eq:det_UN}\\
+Z_{\mathrm{Sp}(n)}(\beta) &= \det\bigl[I_{j-k}(2\beta) - I_{j+k+2}(2\beta)\bigr]_{0 \le j,k < n} \qquad (n \ge 1,\; Z_{\mathrm{Sp}(0)} \equiv 1), \label{eq:det_Spn}\\
+Z_{\mathrm{SO}(2n+1)}(\beta) &= e^{\beta}\det\bigl[I_{j-k}(2\beta) - I_{j+k+1}(2\beta)\bigr]_{0 \le j,k < n} \qquad (n \ge 1,\; Z_{\mathrm{SO}(1)}(\beta) = e^\beta), \label{eq:det_SOodd}\\
+Z_{\mathrm{SO}(2n)}(\beta) &= \det\bigl[M_{j,k}(\beta)\bigr]_{0 \le j,k < n}, \quad M_{j,k}(\beta) = \begin{cases} I_k(2\beta), & j=0,\\ I_{j-k}(2\beta) + I_{j+k}(2\beta), & j \ge 1, \end{cases} \label{eq:det_SOeven}\\
+Z_{\mathrm{O}(N)}(\beta) &= \frac{1}{2}\bigl(Z_{\mathrm{O}^+(N)}(\beta) + Z_{\mathrm{O}^-(N)}(\beta)\bigr), \label{eq:det_ON}\\
+Z_{\mathrm{SU}(N)}(\beta) &= \sum_{q \in \Z} D_N^{(q)}(\beta), \qquad D_N^{(q)}(\beta) := \int_{\mathrm{U}(N)} (\det U)^q e^{\beta \RePart\Tr U}\,\Haar = \det\bigl[I_{j-k+q}(\beta)\bigr]_{0 \le j,k < N}. \label{eq:det_SUN}
+\end{align}
+In \eqref{eq:det_ON}, $\mathrm{O}^+(N) = \mathrm{SO}(N)$, while on the negative-determinant coset $\mathrm{O}^-(N)$ the eigenvalue structure gives $Z_{\mathrm{O}^-(2n+1)}(\beta) = Z_{\mathrm{SO}(2n+1)}(-\beta)$ (via $U \mapsto -U$) and $Z_{\mathrm{O}^-(2n)}(\beta) = Z_{\mathrm{Sp}(n-1)}(\beta)$ (since every $U \in \mathrm{O}^-(2n)$ has eigenvalues $+1, -1$ paired with $n-1$ conjugate pairs $e^{\pm i\theta_j}$, giving $\Tr U = 2\sum_{j=1}^{n-1}\cos\theta_j$ and the $\mathrm{Sp}(n-1)$ Weyl measure). In particular, $Z_{\mathrm{O}(1)}(\beta) = \cosh\beta$, $Z_{\mathrm{O}(2)}(\beta) = \frac{1}{2}(1 + I_0(2\beta))$, $Z_{\mathrm{U}(1)}(\beta) = I_0(\beta)$, $Z_{\mathrm{SO}(2)}(\beta) = I_0(2\beta)$, and $Z_{\mathrm{SU}(2)}(\beta) = Z_{\mathrm{Sp}(1)}(\beta) = I_0(2\beta) - I_2(2\beta) = \beta^{-1} I_1(2\beta)$.
+
+\section{Exact Leading Non-Gaussian Cumulants and \texorpdfstring{$\det U = 1$}{det U = 1} GHS Breakdown}\label{sec:thm1}
+
+Let $C_m := \frac{1}{m+1}\binom{2m}{m}$ denote the $m$-th Catalan number ($C_2 = 2$, $C_3 = 5$, $C_4 = 14$, $C_5 = 42$).
+
+\begin{theorem}[Exact leading non-Gaussian cumulants across all five classical families]\label{thm:cumulants}
+For the single-plaquette observable $X_G(U) = \RePart \Tr U$, the cumulants $\kappa_k^G(0) = \left.\frac{\mathrm{d}^k}{\mathrm{d}\beta^k}\ln Z_G(\beta)\right|_{\beta=0}$ satisfy $\kappa_1^G(0) = 0$ and the following exact formulas for all ranks:
+\begin{enumerate}
+\item[(a)] \emph{Unitary group $\mathrm{U}(N)$ ($N \ge 1$):} $\kappa_2^{\mathrm{U}(N)}(0) = \frac{1}{2}$, $\kappa_k^{\mathrm{U}(N)}(0) = 0$ for $3 \le k \le 2N+1$, and
+\begin{equation}\label{eq:k_UN}
+\kappa_{2N+2}^{\mathrm{U}(N)}(0) = -\frac{1}{2^{2N+2}}\binom{2N+2}{N+1} < 0.
+\end{equation}
+\item[(b)] \emph{Compact symplectic group $\mathrm{Sp}(n)$ ($n \ge 1$):} $\kappa_2^{\mathrm{Sp}(n)}(0) = 1$, $\kappa_k^{\mathrm{Sp}(n)}(0) = 0$ for $3 \le k \le 2n+1$, and
+\begin{equation}\label{eq:k_Spn}
+\kappa_{2n+2}^{\mathrm{Sp}(n)}(0) = -1 < 0.
+\end{equation}
+\item[(c)] \emph{Orthogonal group $\mathrm{O}(N)$ ($N \ge 1$):} $\kappa_2^{\mathrm{O}(N)}(0) = 1$, $\kappa_k^{\mathrm{O}(N)}(0) = 0$ for $3 \le k \le 2N+1$, and
+\begin{equation}\label{eq:k_ON}
+\kappa_{2N+2}^{\mathrm{O}(N)}(0) = -C_{N+1} = -\frac{1}{N+2}\binom{2N+2}{N+1} < 0.
+\end{equation}
+\item[(d)] \emph{Special orthogonal group $\mathrm{SO}(N)$ ($N \ge 3$):} $\kappa_2^{\mathrm{SO}(N)}(0) = 1$, $\kappa_k^{\mathrm{SO}(N)}(0) = 0$ for $3 \le k \le N-1$, $\kappa_{N+1}^{\mathrm{SO}(N)}(0) = 0$, and
+\begin{equation}\label{eq:k_SON}
+\kappa_N^{\mathrm{SO}(N)}(0) = +1 > 0, \qquad \kappa_{N+2}^{\mathrm{SO}(N)}(0) = -(N+1) < 0.
+\end{equation}
+\item[(e)] \emph{Special unitary group $\mathrm{SU}(N)$ ($N \ge 3$):} $\kappa_2^{\mathrm{SU}(N)}(0) = \frac{1}{2}$, $\kappa_k^{\mathrm{SU}(N)}(0) = 0$ for $3 \le k \le N-1$, $\kappa_{N+1}^{\mathrm{SU}(N)}(0) = 0$, and
+\begin{equation}\label{eq:k_SUN}
+\kappa_N^{\mathrm{SU}(N)}(0) = +2^{1-N} > 0, \qquad \kappa_{N+2}^{\mathrm{SU}(N)}(0) = -2^{-N-1}(N+2) < 0.
+\end{equation}
+\end{enumerate}
+For the rank-one special groups, $\mathrm{SO}(2) \cong \mathrm{U}(1)$ obeys (a) with coupling $2\beta$ ($\kappa_2 = 2$, $\kappa_4 = -6$), and $\mathrm{SU}(2) \cong \mathrm{Sp}(1)$ obeys (b) ($\kappa_2 = 1$, $\kappa_4 = -1$).
+\end{theorem}
+
+\begin{proof}
+Let $s_\lambda(U)$ denote the Schur polynomial indexed by a partition $\lambda$, with $\ell(\lambda)$ its number of nonzero parts, $\lambda'$ its conjugate partition, and $f^\lambda$ the number of standard Young tableaux (SYT) of shape $\lambda$, computed by the hook-length formula \cite{macdonald_1995}. By Frobenius--Schur duality, $(\Tr U)^m = \sum_{\lambda \vdash m,\, \ell(\lambda) \le d} f^\lambda s_\lambda(U)$ on any $d \times d$ matrix group $G \subset \mathrm{U}(d)$. Let $G_{\R} \sim \mathcal{N}(0,1)$ and $G_{\C} \sim \mathcal{CN}(0,1)$ (so $\RePart G_{\C} \sim \mathcal{N}(0,1/2)$). Because the first cumulant where a random variable $X$ differs from a Gaussian $Y$ with the same mean and variance equals the difference of moments $\kappa_m(X) = \mathbb{E}[X^m] - \mathbb{E}[Y^m]$ whenever $\mathbb{E}[X^k] = \mathbb{E}[Y^k]$ for all $1 \le k < m$, we evaluate the exact discrepancy at the first cutoff degree for each family.
+
+\medskip
+\noindent\textbf{Part (a): $\mathrm{U}(N)$.} By orthogonality of Schur characters on $\mathrm{U}(N)$, $\int_{\mathrm{U}(N)} s_\lambda(U)\overline{s_\mu(U)}\,\Haar = \delta_{\lambda\mu}\mathbf{1}_{\ell(\lambda)\le N}$. Hence $\mathbb{E}_{\mathrm{U}(N)}[(\Tr U)^a (\overline{\Tr U})^b] = \delta_{ab} \sum_{\lambda \vdash a,\, \ell(\lambda) \le N} (f^\lambda)^2$. By the Robinson--Schensted correspondence, $\sum_{\lambda \vdash a} (f^\lambda)^2 = a! = \mathbb{E}[|G_{\C}|^{2a}]$, so all moments of $X_{\mathrm{U}(N)} = \frac{1}{2}(\Tr U + \overline{\Tr U})$ match $\RePart G_{\C}$ through degree $2N+1$. At degree $2N+2$, the only partition $\lambda \vdash (N+1)$ with $\ell(\lambda) > N$ is the single column $\lambda = (1^{N+1})$, which has $f^{(1^{N+1})} = 1$. Thus $\mathbb{E}_{\mathrm{U}(N)}[|\Tr U|^{2N+2}] = (N+1)! - 1$, and expanding $X_{\mathrm{U}(N)}^{2N+2} = 2^{-(2N+2)}\sum_{a=0}^{2N+2}\binom{2N+2}{a}(\Tr U)^a(\overline{\Tr U})^{2N+2-a}$ gives
+\[
+\kappa_{2N+2}^{\mathrm{U}(N)}(0) = \mathbb{E}_{\mathrm{U}(N)}[X_{\mathrm{U}(N)}^{2N+2}] - \mathbb{E}[(\RePart G_{\C})^{2N+2}] = -\frac{1}{2^{2N+2}}\binom{2N+2}{N+1}.
+\]
+
+\medskip
+\noindent\textbf{Part (b): $\mathrm{Sp}(n)$.} By the Littlewood--Rains Schur-integral selection rule on $\mathrm{Sp}(n) \subset \mathrm{U}(2n)$ \cite{rains_1998,macdonald_1995}, $\int_{\mathrm{Sp}(n)} s_\lambda(U)\,\Haar = 1$ if every column of $\lambda$ has even length (equivalently, every part of $\lambda'$ is even) and $\ell(\lambda) \le 2n$, and $0$ otherwise. Without the height restriction $\ell(\lambda) \le 2n$, the sum $\sum_{\lambda \vdash 2k,\, \lambda'\text{ even}} f^\lambda$ counts fixed-point-free involutions of $\{1,\dots,2k\}$, which equals $(2k-1)!! = \mathbb{E}[G_{\R}^{2k}]$ \cite{diaconis_shahshahani_1994,rains_1998}. Since every nonzero column has height at least $2$, any partition $\lambda \vdash 2k$ with even columns and $\ell(\lambda) > 2n$ must have $\ell(\lambda) \ge 2n+2$, hence $2k \ge 2n+2$. Therefore all moments through $2n+1$ match $G_{\R}$. At degree $2n+2$, the unique forbidden partition with even columns and $\ell(\lambda) > 2n$ is the single column $\lambda = (1^{2n+2})$, with $f^{(1^{2n+2})} = 1$. Hence $\kappa_{2n+2}^{\mathrm{Sp}(n)}(0) = -f^{(1^{2n+2})} = -1$.
+
+\medskip
+\noindent\textbf{Part (c): $\mathrm{O}(N)$.} By the orthogonal Schur-integral selection rule \cite{rains_1998,macdonald_1995}, $\int_{\mathrm{O}(N)} s_\lambda(U)\,\Haar = 1$ if every row of $\lambda$ has even length and $\ell(\lambda) \le N$, and $0$ otherwise. Without the restriction $\ell(\lambda) \le N$, $\sum_{\lambda \vdash 2k,\, \lambda\text{ even}} f^\lambda = (2k-1)!! = \mathbb{E}[G_{\R}^{2k}]$. Because every nonzero row has length at least $2$, a partition $\lambda \vdash 2k$ with all even rows and $\ell(\lambda) \ge N+1$ must have at least $2(N+1)$ boxes. Consequently all moments of $\Tr U$ on $\mathrm{O}(N)$ match $G_{\R}$ through degree $2N+1$. At degree $2N+2$, the unique partition with all even rows and $\ell(\lambda) \ge N+1$ is the $2 \times (N+1)$ rectangle $\lambda = (2^{N+1})$. By the hook-length formula, the hook lengths of $(2^{N+1})$ are $\{N+2, N+1, \dots, 2\}$ in column $1$ and $\{N+1, N, \dots, 1\}$ in column $2$, yielding
+\[
+f^{(2^{N+1})} = \frac{(2N+2)!}{(N+2)!\,(N+1)!} = \frac{1}{N+2}\binom{2N+2}{N+1} = C_{N+1}.
+\]
+Therefore $\kappa_{2N+2}^{\mathrm{O}(N)}(0) = -f^{(2^{N+1})} = -C_{N+1}$.
+
+\medskip
+\noindent\textbf{Part (d): $\mathrm{SO}(N)$ ($N \ge 3$).} Since $\mathrm{O}(N) = \mathrm{SO}(N) \sqcup \mathrm{O}^-(N)$ with equal Haar mass $\frac{1}{2}$, we decompose
+\begin{equation}\label{eq:SO_split}
+Z_{\mathrm{SO}(N)}(\beta) = Z_{\mathrm{O}(N)}(\beta) + \Delta_N(\beta), \qquad \Delta_N(\beta) := \int_{\mathrm{O}(N)} (\det U)\, e^{\beta \Tr U}\,\Haar.
+\end{equation}
+On $\mathrm{O}(N)$, $\det U = s_{(1^N)}(U)$, so by the Littlewood selection rule for $(\det U) s_\lambda(U)$ \cite{macdonald_1995,rains_1998}, $\int_{\mathrm{O}(N)} (\det U) s_\lambda(U)\,\Haar = 1$ if and only if $\ell(\lambda) = N$ and every row of $\lambda$ has \emph{odd} length, and $0$ otherwise. Thus $\Delta_N(\beta)$ has vanishing coefficients for degrees $k < N$ and for all degrees $k \not\equiv N \pmod 2$.
+At degree $k = N$, the unique partition of $N$ into $N$ odd parts is $\lambda = (1^N)$, with $f^{(1^N)} = 1$.
+At degree $k = N+2$, the unique partition of $N+2$ into $N$ odd parts is the hook $\lambda = (3, 1^{N-1})$. Its hook lengths are $(N+2, 2, 1)$ in row $1$ and $(N-1, N-2, \dots, 1)$ in column $1$ below the corner, giving
+\[
+f^{(3, 1^{N-1})} = \frac{(N+2)!}{(N+2)\cdot 2 \cdot 1 \cdot (N-1)!} = \frac{N(N+1)}{2} = \binom{N+1}{2}.
+\]
+Hence $\Delta_N(\beta) = \frac{\beta^N}{N!} + \binom{N+1}{2}\frac{\beta^{N+2}}{(N+2)!} + O(\beta^{N+4})$. Meanwhile, by part (c), $Z_{\mathrm{O}(N)}(\beta) = e^{\beta^2/2}\bigl(1 + O(\beta^{2N+2})\bigr)$, so $Z_{\mathrm{O}(N)}(\beta)^{-1} = e^{-\beta^2/2}\bigl(1 + O(\beta^{2N+2})\bigr) = 1 - \frac{\beta^2}{2} + O(\beta^4)$. Since $N \ge 3$ implies both $N+2 < 2N$ and $N+2 < 2N+2$, the quadratic term $-\frac{1}{2}(\Delta_N / Z_{\mathrm{O}(N)})^2 = O(\beta^{2N})$ in $\ln(1 + \Delta_N/Z_{\mathrm{O}(N)})$ does not enter at degree $N+2$. Expanding up to degree $N+2$:
+\begin{align*}
+\ln Z_{\mathrm{SO}(N)}(\beta) &= \ln Z_{\mathrm{O}(N)}(\beta) + \frac{\Delta_N(\beta)}{Z_{\mathrm{O}(N)}(\beta)} + O(\beta^{2N}) \\
+&= \frac{\beta^2}{2} + \frac{\beta^N}{N!} + \left(\frac{N(N+1)}{2} - \frac{(N+2)(N+1)}{2}\right)\frac{\beta^{N+2}}{(N+2)!} + O(\beta^{\min(N+4, 2N)}) \\
+&= \frac{\beta^2}{2} + \frac{\beta^N}{N!} - (N+1)\frac{\beta^{N+2}}{(N+2)!} + O(\beta^{\min(N+4, 2N)}).
+\end{align*}
+Extracting the coefficients of $\beta^k/k!$ yields $\kappa_N^{\mathrm{SO}(N)}(0) = +1$, $\kappa_{N+1}^{\mathrm{SO}(N)}(0) = 0$, and $\kappa_{N+2}^{\mathrm{SO}(N)}(0) = -(N+1)$.
+
+\medskip
+\noindent\textbf{Part (e): $\mathrm{SU}(N)$ ($N \ge 3$).} From \eqref{eq:det_SUN} and symmetry $D_N^{(-q)}(\beta) = D_N^{(q)}(\beta)$,
+\[
+Z_{\mathrm{SU}(N)}(\beta) = Z_{\mathrm{U}(N)}(\beta) + 2 D_N^{(1)}(\beta) + 2\sum_{q \ge 2} D_N^{(q)}(\beta).
+\]
+For any $q \ge 1$, the determinant $D_N^{(q)}(\beta) = \int_{\mathrm{U}(N)} (\det U)^q e^{\beta \RePart\Tr U}\,\Haar$ vanishes to order $q N$, since the minimal power of $\overline{\Tr U}$ pairing with $(\det U)^q = s_{(q^N)}(U)$ is $q N$. In particular, $\sum_{q \ge 2} D_N^{(q)}(\beta) = O(\beta^{2N})$. For $q = 1$, expanding $e^{\frac{\beta}{2}(\Tr U + \overline{\Tr U})}$ and noting that $\int_{\mathrm{U}(N)} (\det U) (\Tr U)^a (\overline{\Tr U})^b\,\Haar$ vanishes unless $b - a = N$:
+\begin{itemize}
+\item At $(a, b) = (0, N)$ (total degree $N$): $\int_{\mathrm{U}(N)} s_{(1^N)}(U)\overline{(\Tr U)^N}\,\Haar = f^{(1^N)} = 1$, contributing $\frac{(\beta/2)^N}{N!}$ to $D_N^{(1)}(\beta)$.
+\item At $(a, b) = (1, N+1)$ (total degree $N+2$): on $\mathrm{U}(N)$, $s_{(1^N)}(U) \Tr U = s_{(2, 1^{N-1})}(U)$ (since $s_{(1^{N+1})}(U) = 0$), and the hook-length formula gives $f^{(2, 1^{N-1})} = \frac{(N+1)!}{(N+1)\cdot 1 \cdot (N-1)!} = N$. Multiplying by the binomial factor $\binom{N+2}{1} = N+2$ from $(\Tr U + \overline{\Tr U})^{N+2}$ contributes $\frac{N(N+2)}{2^{N+2}}\frac{\beta^{N+2}}{(N+2)!}$ to $D_N^{(1)}(\beta)$.
+\end{itemize}
+Multiplying $D_N^{(1)}(\beta)$ by $2$ and dividing by $Z_{\mathrm{U}(N)}(\beta) = e^{\beta^2/4}\bigl(1 + O(\beta^{2N+2})\bigr)$, and again using $N+2 < 2N$ for all $N \ge 3$ so that neither $D_N^{(2)}$ nor $(D_N^{(1)})^2$ enters at degree $N+2$, we obtain
+\begin{align*}
+\ln Z_{\mathrm{SU}(N)}(\beta) &= \frac{\beta^2}{4} + \frac{2 D_N^{(1)}(\beta)}{e^{\beta^2/4}} + O(\beta^{\min(N+4, 2N)}) \\
+&= \frac{\beta^2}{4} + \frac{2^{1-N}}{N!}\beta^N + 2^{-N-1}\bigl(N(N+2) - (N+2)(N+1)\bigr)\frac{\beta^{N+2}}{(N+2)!} \\
+&\quad + O(\beta^{\min(N+4, 2N)}) \\
+&= \frac{\beta^2}{4} + \frac{2^{1-N}}{N!}\beta^N - 2^{-N-1}(N+2)\frac{\beta^{N+2}}{(N+2)!} + O(\beta^{\min(N+4, 2N)}).
+\end{align*}
+Reading off the coefficients of $\beta^k/k!$ proves \eqref{eq:k_SUN}.
+\end{proof}
+
+\begin{corollary}[Universal $\det U = 1$ GHS breakdown and interior susceptibility peak]\label{cor:peak}
+\leavevmode
+\begin{enumerate}
+\item[(a)] For every $G \in \{\mathrm{SO}(N),\, \mathrm{SU}(N) : N \ge 3\}$, there exists $\varepsilon_G > 0$ such that $\kappa_3^G(\beta) > 0$ and $\kappa_2^G(\beta) > \kappa_2^G(0)$ for all $\beta \in (0, \varepsilon_G)$. Moreover, $\kappa_2^G$ attains a strict interior global maximum at some $\beta_*(G) \in (0, \infty)$ with $\kappa_2^G(\beta_*(G)) > \kappa_2^G(0)$.
+\item[(b)] Conversely, for every $G \in \{\mathrm{U}(N),\, \mathrm{Sp}(n),\, \mathrm{O}(N) : N, n \ge 1\}$ and $\mathrm{SU}(2) \cong \mathrm{Sp}(1)$, there exists $\varepsilon_G > 0$ such that $\kappa_3^G(\beta) < 0$ and $\kappa_2^G(\beta) < \kappa_2^G(0)$ for all $\beta \in (0, \varepsilon_G)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:cumulants}(d)--(e), for $G \in \{\mathrm{SO}(N), \mathrm{SU}(N)\}$ ($N \ge 3$),
+\[
+\kappa_3^G(\beta) = \frac{\kappa_N^G(0)}{(N-3)!}\beta^{N-3} + O(\beta^{N-2}), \qquad \kappa_2^G(\beta) = \kappa_2^G(0) + \frac{\kappa_N^G(0)}{(N-2)!}\beta^{N-2} + O(\beta^{N-1}),
+\]
+with $\kappa_N^G(0) > 0$, establishing $\kappa_3^G(\beta) > 0$ and $\kappa_2^G(\beta) > \kappa_2^G(0)$ on $(0, \varepsilon_G)$. For the interior maximum, observe that $u_G(\beta) = \kappa_1^G(\beta)$ satisfies $u_G(0) = 0$, $u_G'(\beta) = \kappa_2^G(\beta) = \Var_{G,\beta}(X_G) > 0$, and $u_G(\beta) = \langle \RePart\Tr U \rangle_{G,\beta} \le d$ (where $d = N$ is the matrix dimension). Therefore
+\[
+\int_0^\infty \kappa_2^G(\beta)\,\mathrm{d}\beta = \lim_{\beta \to \infty} u_G(\beta) \le d < \infty.
+\]
+Since $\kappa_2^G$ is continuous and positive on $[0, \infty)$ with finite integral, and since $X_G(U) = d - \frac{1}{2}\|U - I\|_F^2$ has $U = I$ as its unique nondegenerate global maximum on the compact Lie group $G$ (so Laplace's method gives $\kappa_2^G(\beta) = \frac{\dim G}{2\beta^2}(1 + O(\beta^{-1})) \to 0$ as $\beta \to \infty$), there exists $\beta_1 > \varepsilon_G$ such that $\sup_{\beta \ge \beta_1} \kappa_2^G(\beta) < \kappa_2^G(0)$. Consequently $\kappa_2^G$ attains its global maximum on $[0, \infty)$ at an interior point $\beta_*(G) \in (0, \beta_1)$ with $\kappa_2^G(\beta_*(G)) > \kappa_2^G(0)$. Part (b) follows immediately from the strictly negative leading cumulants in Theorem~\ref{thm:cumulants}(a)--(c).
+\end{proof}
+
+\section{Verblunsky Monotonicity, \texorpdfstring{$\mathrm{U}(N)$}{U(N)} Susceptibility Ceiling, and Rank-One Global GHS}\label{sec:thm2}
+
+We now show that for $\mathrm{U}(N)$ the absence of a susceptibility peak above $\beta = 0$ holds \emph{globally} for every $N \ge 1$ and every $\beta > 0$, via the integrable Toda and discrete Painlev\'e II hierarchy of orthogonal polynomials on the unit circle (OPUC).
+
+For $\beta > 0$, let $\Phi_N(z;\beta) = z^N + \dots + \Phi_N(0;\beta)$ be the monic orthogonal polynomials on the unit circle $|z| = 1$ with respect to the positive even weight $w_\beta(\theta) = e^{\beta \cos\theta}\,\frac{\mathrm{d}\theta}{2\pi}$ \cite{simon_2005}. By Heine's determinant formula \cite{simon_2005,tracy_widom_1999}, the squared norms $h_N(\beta) = \|\Phi_N\|_{L^2(w_\beta)}^2 = D_{N+1}(\beta)/D_N(\beta)$ and the signed Verblunsky coefficients
+\begin{equation}\label{eq:rN_def}
+r_N(\beta) := (-1)^N \Phi_N(0;\beta) = \frac{D_N^{(1)}(\beta)}{D_N(\beta)} = \langle \det U \rangle_{\mathrm{U}(N),\beta} \qquad (N \ge 1,\; r_0(\beta) \equiv 1)
+\end{equation}
+satisfy Szeg\H{o}'s recurrence identity $1 - r_N(\beta)^2 = h_N(\beta)/h_{N-1}(\beta) = D_{N+1}(\beta) D_{N-1}(\beta)/D_N(\beta)^2$, together with the coupled discrete Painlev\'e II string equation and Ablowitz--Ladik differential flow \cite{periwal_shevitz_1990,hisakado_1996,tracy_widom_1999}:
+\begin{align}
+\frac{\beta}{2}\bigl(1 - r_N(\beta)^2\bigr)\bigl(r_{N+1}(\beta) + r_{N-1}(\beta)\bigr) &= N r_N(\beta), \label{eq:dPII}\\
+r_N'(\beta) &= \frac{1}{2}\bigl(1 - r_N(\beta)^2\bigr)\bigl(r_{N-1}(\beta) - r_{N+1}(\beta)\bigr), \label{eq:AL}\\
+\frac{\mathrm{d}^2}{\mathrm{d}\beta^2}\ln D_N(\beta) + \frac{1}{\beta}\frac{\mathrm{d}}{\mathrm{d}\beta}\ln D_N(\beta) &= \frac{D_{N+1}(\beta) D_{N-1}(\beta)}{D_N(\beta)^2} = 1 - r_N(\beta)^2. \label{eq:toda}
+\end{align}
+For completeness, we recall that \eqref{eq:dPII}--\eqref{eq:toda} follow by differentiating the orthogonality relations $\int_0^{2\pi} \Phi_N(e^{i\theta}) e^{-ik\theta} e^{\beta\cos\theta}\,\frac{\mathrm{d}\theta}{2\pi} = 0$ ($0 \le k < N$) with respect to $\theta$ (integrating by parts to obtain \eqref{eq:dPII}) and with respect to $\beta$ (using $\cos\theta = \frac{1}{2}(z + z^{-1})$ and Szeg\H{o}'s recurrence to obtain \eqref{eq:AL} and \eqref{eq:toda}; see \cite{hisakado_1996,tracy_widom_1999}). Notice that \eqref{eq:rN_def} identifies $r_N(\beta)$ directly as the baryon expectation value $\langle \det U \rangle_{\mathrm{U}(N),\beta}$.
+
+\begin{theorem}[Verblunsky monotonicity, $\mathrm{U}(N)$ susceptibility ceiling, dual-group sum law, and rank-one GHS]\label{thm:verblunsky}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \emph{Strict positivity and monotonicity of Verblunsky coefficients (all $N \ge 1$, $\beta > 0$):} For every $N \ge 1$ and every $\beta > 0$,
+\begin{equation}\label{eq:verblunsky_mono}
+0 < r_N(\beta) < 1, \qquad r_N'(\beta) > 0, \qquad \text{and} \qquad r_{N-1}(\beta) > r_{N+1}(\beta).
+\end{equation}
+\item[(b)] \emph{Global sub-linearity and susceptibility ceiling on $\mathrm{U}(N)$ (all $N \ge 1$, $\beta > 0$):} Let $u_N(\beta) = \kappa_1^{\mathrm{U}(N)}(\beta)$. For every $N \ge 1$ and every $\beta > 0$,
+\begin{equation}\label{eq:cauchy_euler_id}
+\frac{\mathrm{d}}{\mathrm{d}\beta}\!\left(\frac{u_N(\beta)}{\beta}\right) = -\frac{2}{\beta^3}\int_0^\beta s^2 r_N(s) r_N'(s)\,\mathrm{d}s < 0,
+\end{equation}
+and consequently
+\begin{equation}\label{eq:un_ceiling}
+\kappa_2^{\mathrm{U}(N)}(\beta) < \frac{u_N(\beta)}{\beta} < \frac{1}{2} = \kappa_2^{\mathrm{U}(N)}(0) \qquad (\forall\, N \ge 1,\; \forall\, \beta > 0).
+\end{equation}
+In particular, $\beta = 0$ is the unique global maximum of the susceptibility $\kappa_2^{\mathrm{U}(N)}$ on $[0, \infty)$ for every $N \ge 1$.
+\item[(c)] \emph{Dual-group susceptibility sum law (all $n \ge 1$, $t > 0$):} For every $n \ge 1$ and $t > 0$,
+\begin{equation}\label{eq:dual_sum}
+\kappa_2^{\mathrm{SO}(2n+2)}(t) + \kappa_2^{\mathrm{Sp}(n)}(t) = 4\,\kappa_2^{\mathrm{U}(2n+1)}(2t) < 2.
+\end{equation}
+In particular, $\kappa_2^{\mathrm{Sp}(n)}(t) < 1 = \kappa_2^{\mathrm{Sp}(n)}(0)$ for every $t$ in the $\mathrm{SO}(2n+2)$ peak window $\{t > 0 : \kappa_2^{\mathrm{SO}(2n+2)}(t) \ge 1\}$.
+\item[(d)] \emph{Global strict GHS concavity for rank-one groups:} For every $\nu \ge 0$, the modified Bessel ratio $r_\nu(x) := I_{\nu+1}(x)/I_\nu(x)$ satisfies $r_\nu''(x) < 0$ for all $x > 0$. Consequently, $\kappa_3^G(\beta) < 0$ for all $\beta > 0$ when $G \in \{\mathrm{O}(1),\, \mathrm{U}(1)\cong\mathrm{SO}(2),\, \mathrm{SU}(2)\cong\mathrm{Sp}(1)\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} Eliminating $r_{N+1}(\beta)$ between \eqref{eq:dPII} and \eqref{eq:AL} yields the first-order differential equation
+\begin{equation}\label{eq:rN_ode}
+r_N'(\beta) + \frac{N}{\beta} r_N(\beta) = \bigl(1 - r_N(\beta)^2\bigr) r_{N-1}(\beta) \qquad (N \ge 1,\; \beta > 0).
+\end{equation}
+From \eqref{eq:rN_def}, $|\det U| = 1$ and $\det U$ is nonconstant on $\mathrm{U}(N)$, so $|r_N(\beta)| < 1$ and $1 - r_N(\beta)^2 > 0$ for all $\beta > 0$ (equivalently $D_{N+1} D_{N-1} / D_N^2 > 0$). We now prove $r_N(\beta) > 0$ and $r_N'(\beta) > 0$ for all $\beta > 0$ by induction on $N \ge 0$. For $N = 0$, $r_0(\beta) \equiv 1 > 0$ and $r_0'(\beta) = 0 \ge 0$. Assume $N \ge 1$ and $r_{N-1}(\beta) > 0$, $r_{N-1}'(\beta) \ge 0$ for all $\beta > 0$.
+Multiplying \eqref{eq:rN_ode} by $\beta^N$ gives
+\[
+\frac{\mathrm{d}}{\mathrm{d}\beta}\bigl(\beta^N r_N(\beta)\bigr) = \beta^N\bigl(1 - r_N(\beta)^2\bigr) r_{N-1}(\beta) > 0 \qquad (\forall\, \beta > 0).
+\]
+Since $\lim_{\beta\downarrow 0} \beta^N r_N(\beta) = 0$, integrating from $0$ to $\beta$ gives $\beta^N r_N(\beta) > 0$, hence $0 < r_N(\beta) < 1$ for all $\beta > 0$.
+Next, by the small-$\beta$ expansion of $D_N^{(1)}(\beta)$ from the proof of Theorem~\ref{thm:cumulants}(e), $r_N(\beta) = \frac{(\beta/2)^N}{N!} + O(\beta^{N+2})$ as $\beta \downarrow 0$, so $r_N'(\beta) = \frac{N}{2^N N!}\beta^{N-1} + O(\beta^{N+1}) > 0$ on $(0, \delta_N)$ for some $\delta_N > 0$. Suppose for contradiction that $r_N'$ vanishes on $(0,\infty)$, and let $\beta_0 := \inf\{\beta > 0 : r_N'(\beta) = 0\} > 0$. Then $r_N'(\beta) > 0$ on $(0, \beta_0)$ and $r_N'(\beta_0) = 0$, which forces $r_N''(\beta_0) \le 0$. Differentiating \eqref{eq:rN_ode} at $\beta = \beta_0$ and using $r_N'(\beta_0) = 0$ yields
+\[
+r_N''(\beta_0) = \bigl(1 - r_N(\beta_0)^2\bigr) r_{N-1}'(\beta_0) + \frac{N}{\beta_0^2} r_N(\beta_0) > 0,
+\]
+because $1 - r_N(\beta_0)^2 > 0$, $r_{N-1}'(\beta_0) \ge 0$ by the inductive hypothesis, and $\frac{N}{\beta_0^2} r_N(\beta_0) > 0$. This contradiction proves $r_N'(\beta) > 0$ for all $\beta > 0$. Finally, substituting $r_N'(\beta) > 0$ and $1 - r_N(\beta)^2 > 0$ into \eqref{eq:AL} immediately gives $r_{N-1}(\beta) > r_{N+1}(\beta)$.
+
+\medskip
+\noindent\textbf{Part (b).} Rewrite \eqref{eq:toda} in terms of $u_N(\beta) = (\ln D_N)'(\beta)$ and $g_N(\beta) := 1 - r_N(\beta)^2$:
+\[
+u_N'(\beta) + \frac{u_N(\beta)}{\beta} = g_N(\beta).
+\]
+Differentiating with respect to $\beta$ gives $u_N'' + \frac{u_N'}{\beta} - \frac{u_N}{\beta^2} = g_N'$. Setting $w(\beta) := u_N(\beta)/\beta$, we have $w'(\beta) = (\beta u_N' - u_N)/\beta^2$, so $\beta^3 w'(\beta) = \beta^2 u_N' - \beta u_N$, and differentiating yields
+\[
+\frac{\mathrm{d}}{\mathrm{d}\beta}\bigl(\beta^3 w'(\beta)\bigr) = \beta^2 u_N''(\beta) + \beta u_N'(\beta) - u_N(\beta) = \beta^2 g_N'(\beta) = -2\beta^2 r_N(\beta) r_N'(\beta).
+\]
+Since $u_N(\beta) = \frac{1}{2}\beta + O(\beta^{2N+1})$ as $\beta \downarrow 0$, we have $\lim_{\beta\downarrow 0} \beta^3 w'(\beta) = 0$. Integrating from $0$ to $\beta$ and dividing by $\beta^3$ yields \eqref{eq:cauchy_euler_id}. Because $r_N(s) > 0$ and $r_N'(s) > 0$ for all $s > 0$ by part (a), $w'(\beta) < 0$ for all $\beta > 0$. Thus $u_N(\beta)/\beta$ is strictly decreasing from $\lim_{\beta\downarrow 0} u_N(\beta)/\beta = \kappa_2^{\mathrm{U}(N)}(0) = \frac{1}{2}$, and $\beta w'(\beta) < 0$ is equivalent to $\kappa_2^{\mathrm{U}(N)}(\beta) = u_N'(\beta) < u_N(\beta)/\beta$. Combining both strict inequalities proves \eqref{eq:un_ceiling}.
+
+\medskip
+\noindent\textbf{Part (c).} Consider the $(2n+1) \times (2n+1)$ centrosymmetric Toeplitz matrix $T_{2n+1}(2t) = [I_{j-k}(2t)]_{0 \le j,k \le 2n}$. Labeling rows and columns symmetrically around the central index $n$ via $j = n - p$ and $j = n + p$ ($1 \le p \le n$), the orthogonal change of basis $e_n$ and $\frac{1}{\sqrt{2}}(e_{n-p} \pm e_{n+p})$ ($1 \le p \le n$) block-diagonalizes $T_{2n+1}(2t)$ into:
+\begin{itemize}
+\item an $(n+1) \times (n+1)$ even block with row $0$ equal to $\bigl[I_0(2t), \sqrt{2} I_1(2t), \dots, \sqrt{2} I_n(2t)\bigr]$, column $0$ its transpose, and $(p,q)$ entry $I_{p-q}(2t) + I_{p+q}(2t)$ for $1 \le p,q \le n$; scaling row $0$ by $1/\sqrt{2}$ and column $0$ by $\sqrt{2}$ preserves the determinant and yields exactly the $\mathrm{SO}(2n+2)$ matrix in \eqref{eq:det_SOeven}, so its determinant is $Z_{\mathrm{SO}(2n+2)}(t)$;
+\item an $n \times n$ odd block with $(p,q)$ entry $I_{p-q}(2t) - I_{p+q}(2t)$ ($1 \le p,q \le n$), which upon reindexing $j = p-1, k = q-1$ ($0 \le j,k < n$) is identically $[I_{j-k}(2t) - I_{j+k+2}(2t)]$, whose determinant is $Z_{\mathrm{Sp}(n)}(t)$ by \eqref{eq:det_Spn}.
+\end{itemize}
+Hence $Z_{\mathrm{U}(2n+1)}(2t) = Z_{\mathrm{SO}(2n+2)}(t)\, Z_{\mathrm{Sp}(n)}(t)$ for all $t \in \C$ (recovering \cite{baik_rains_2001}). Taking $\frac{\mathrm{d}^2}{\mathrm{d}t^2}\ln(\cdot)$ on $(0,\infty)$ gives $\kappa_2^{\mathrm{SO}(2n+2)}(t) + \kappa_2^{\mathrm{Sp}(n)}(t) = 4\kappa_2^{\mathrm{U}(2n+1)}(2t)$, which is strictly less than $4 \cdot \frac{1}{2} = 2$ by \eqref{eq:un_ceiling}.
+
+\medskip
+\noindent\textbf{Part (d).} For $\mathrm{O}(1)$, $Z_{\mathrm{O}(1)}(\beta) = \cosh\beta$ gives $\kappa_3^{\mathrm{O}(1)}(\beta) = -2\tanh\beta\,\operatorname{sech}^2\beta < 0$ for all $\beta > 0$. For $\nu \ge 0$ and $x > 0$, let $r(x) := I_{\nu+1}(x)/I_\nu(x) \in (0, 1)$ and $c := 2\nu + 1 \ge 1$. Using $I_\nu' = I_{\nu+1} + \frac{\nu}{x} I_\nu$ and $I_{\nu+1}' = I_\nu - \frac{\nu+1}{x} I_{\nu+1}$, $r$ satisfies the Riccati equation
+\begin{equation}\label{eq:riccati}
+r'(x) = 1 - r(x)^2 - \frac{c}{x} r(x).
+\end{equation}
+From the series $I_\nu(x) = \frac{(x/2)^\nu}{\Gamma(\nu+1)}\bigl(1 + \frac{x^2}{4(\nu+1)} + \frac{x^4}{32(\nu+1)(\nu+2)} + O(x^6)\bigr)$, one verifies directly that as $x \downarrow 0$,
+\[
+r(x) = \frac{x}{2(\nu+1)} - \frac{x^3}{8(\nu+1)^2(\nu+2)} + O(x^5), \qquad r''(x) = -\frac{3x}{4(\nu+1)^2(\nu+2)} + O(x^3) < 0.
+\]
+Moreover, $r'(x) > 0$ for all $x > 0$: at any hypothetical first zero $x_1 > 0$ of $r'$, differentiating \eqref{eq:riccati} gives $r''(x_1) = \frac{c}{x_1^2} r(x_1) > 0$, contradicting $r''(x_1) \le 0$. Now differentiate \eqref{eq:riccati} twice:
+\begin{align*}
+r''(x) &= -\left(2r + \frac{c}{x}\right) r' + \frac{c}{x^2} r, \\
+r'''(x) &= -\left(2r + \frac{c}{x}\right) r'' - 2(r')^2 + \frac{2c}{x^2} r' - \frac{2c}{x^3} r.
+\end{align*}
+Suppose for contradiction that $r''$ has a zero on $(0,\infty)$, and let $x_0 := \inf\{x > 0 : r''(x) = 0\} > 0$. Then $r'' < 0$ on $(0, x_0)$ and $r''(x_0) = 0$, forcing $r'''(x_0) \ge 0$. However, at $x = x_0$, the relation $r''(x_0) = 0$ gives $\frac{c}{x_0^2} r = (2r + \frac{c}{x_0}) r'$. Substituting $-\frac{2c}{x_0^3} r = -\frac{2}{x_0}(2r + \frac{c}{x_0}) r' = -\frac{4r}{x_0} r' - \frac{2c}{x_0^2} r'$ cancels the $+\frac{2c}{x_0^2} r'$ term identically, leaving
+\[
+r'''(x_0) = -2(r'(x_0))^2 - \frac{4 r(x_0)}{x_0} r'(x_0) = -2 r'(x_0)\!\left(r'(x_0) + \frac{2 r(x_0)}{x_0}\right) < 0,
+\]
+a contradiction. Hence $r_\nu''(x) < 0$ for all $x > 0$. Setting $\nu = 0$ gives $\kappa_3^{\mathrm{U}(1)}(\beta) = r_0''(\beta) < 0$ (and $\kappa_3^{\mathrm{SO}(2)}(\beta) = 8 r_0''(2\beta) < 0$); setting $\nu = 1$ and noting $(\ln Z_{\mathrm{SU}(2)})'(\beta) = (\ln(I_1(2\beta)/\beta))' = 2 I_2(2\beta)/I_1(2\beta) = 2 r_1(2\beta)$ gives $\kappa_3^{\mathrm{SU}(2)}(\beta) = 8 r_1''(2\beta) < 0$.
+\end{proof}
+
+\section{Imaginary-Axis Positivity, Bessel Quadratic Forms, and Lee--Yang/GHS Decoupling}\label{sec:thm3}
+
+\begin{theorem}[Imaginary-axis positivity and strict zero-free quadratic forms]\label{thm:imag_pos}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \emph{All-$m$ nonnegativity on $\mathrm{U}(2m)$:} For every $m \ge 1$ and all $t \in \C$,
+\begin{equation}\label{eq:U2m_fact}
+Z_{\mathrm{U}(2m)}(2t) = Z_{\mathrm{SO}(2m+1)}(t)\, Z_{\mathrm{SO}(2m+1)}(-t),
+\end{equation}
+and consequently for every $r \in \R$,
+\begin{equation}\label{eq:U2m_modsq}
+Z_{\mathrm{U}(2m)}(ir) = \left|Z_{\mathrm{SO}(2m+1)}\!\left(\frac{ir}{2}\right)\right|^2 \ge 0.
+\end{equation}
+\item[(b)] \emph{Strict positivity on the entire imaginary axis $i\R$ (zero imaginary-axis zeros):} For every $r \in \R$ (writing $x = 2r$),
+\begin{align}
+Z_{\mathrm{U}(2)}(ir) &= J_0(r)^2 + J_1(r)^2 > 0, \label{eq:U2_ir}\\
+Z_{\mathrm{O}(2)}(ir) &= \frac{1 + J_0(2r)}{2} > 0, \label{eq:O2_ir}\\
+Z_{\mathrm{SO}(4)}(ir) &= 2 J_0(x)^2 - \frac{2}{x} J_0(x) J_1(x) + 2 J_1(x)^2 > 0 \qquad (Z_{\mathrm{SO}(4)}(0) = 1), \label{eq:SO4_ir}\\
+Z_{\mathrm{Sp}(2)}(ir) &= \frac{16}{x^2}\!\left(J_1(x)^2 - \frac{3}{x} J_1(x) J_2(x) + J_2(x)^2\right) > 0 \qquad (Z_{\mathrm{Sp}(2)}(0) = 1). \label{eq:Sp2_ir}
+\end{align}
+\item[(c)] \emph{Decoupling of Lee--Yang zeros from GHS concavity and susceptibility monotonicity:} Each of $\mathrm{U}(2)$, $\mathrm{O}(2)$, $\mathrm{Sp}(2)$, and $\mathrm{SO}(4)$ has no zeros on $i\R$ and possesses a Krawczyk-certified complex zero strictly in the first quadrant $\{\RePart\beta > 0, \ImPart\beta > 0\}$ (Table~\ref{tab:zeros}). Thus all four logical combinations of imaginary-axis Lee--Yang zero confinement versus zero-free $i\R$ and small-$\beta$ GHS concavity (or global $\mathrm{U}(N)$ ceiling) versus $\det U = 1$ GHS breakdown occur among classical compact groups.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} Let $T_{2m}(2t) = [I_{j-k}(2t)]_{0 \le j,k < 2m}$ and let $J_m$ be the $m \times m$ reversal matrix $(J_m)_{p,q} = \delta_{p, m-1-q}$. Partitioning $T_{2m}(2t) = \begin{pmatrix} A & B \\ J_m B J_m & J_m A J_m \end{pmatrix}$ and conjugating by the orthogonal matrix $Q = \frac{1}{\sqrt{2}}\begin{pmatrix} J_m & I_m \\ J_m & -I_m \end{pmatrix}$ block-diagonalizes $T_{2m}(2t)$ into $\operatorname{diag}(T_m^+(2t), T_m^-(2t))$, where
+\[
+(T_m^\pm(2t))_{j,k} = I_{j-k}(2t) \pm I_{j+k+1}(2t) \qquad (0 \le j,k < m).
+\]
+By \eqref{eq:det_SOodd}, $\det T_m^-(2t) = e^{-t} Z_{\mathrm{SO}(2m+1)}(t)$. Furthermore, since $I_n(-2t) = (-1)^n I_n(2t)$, conjugating $T_m^-(-2t)$ by $S = \operatorname{diag}((-1)^j)_{0 \le j < m}$ produces
+\[
+(-1)^{j-k}\bigl(I_{j-k}(-2t) - I_{j+k+1}(-2t)\bigr) = I_{j-k}(2t) + I_{j+k+1}(2t) = (T_m^+(2t))_{j,k}.
+\]
+Therefore $\det T_m^+(2t) = \det T_m^-(-2t) = e^{t} Z_{\mathrm{SO}(2m+1)}(-t)$. Multiplying the two block determinants cancels $e^{-t} e^t = 1$ and proves \eqref{eq:U2m_fact}. Since $Z_{\mathrm{SO}(2m+1)}(z)$ is entire with real Taylor coefficients, $Z_{\mathrm{SO}(2m+1)}(-ir/2) = \overline{Z_{\mathrm{SO}(2m+1)}(ir/2)}$, proving \eqref{eq:U2m_modsq}.
+
+\medskip
+\noindent\textbf{Part (b).} All four functions are even in $r$ and equal $1$ at $r = 0$, so it suffices to consider $r > 0$ ($x = 2r > 0$).
+\begin{itemize}
+\item \emph{$\mathrm{U}(2)$:} From \eqref{eq:det_UN}, $Z_{\mathrm{U}(2)}(ir) = I_0(ir)^2 - I_1(ir)^2 = J_0(r)^2 + J_1(r)^2$. Since $J_0'(r) = -J_1(r)$ and $J_0$ is a nontrivial solution of the second-order linear ODE $r J_0'' + J_0' + r J_0 = 0$, $J_0$ and $J_1$ have no common zero on $(0,\infty)$, giving $Z_{\mathrm{U}(2)}(ir) > 0$.
+\item \emph{$\mathrm{O}(2)$:} From \eqref{eq:det_ON}, $Z_{\mathrm{O}(2)}(ir) = \frac{1}{2}(1 + J_0(2r))$. For any $x > 0$, $J_0(x) = \frac{1}{\pi}\int_0^\pi \cos(x\cos\theta)\,\mathrm{d}\theta$, and because $\cos(x\cos\theta)$ is continuous and not identically $-1$ on $[0,\pi]$, we have $|J_0(x)| < 1$, hence $Z_{\mathrm{O}(2)}(ir) > 0$.
+\item \emph{$\mathrm{SO}(4)$:} From \eqref{eq:det_SOeven} with $n = 2$, $Z_{\mathrm{SO}(4)}(\beta) = I_0(2\beta)(I_0(2\beta) + I_2(2\beta)) - 2 I_1(2\beta)^2$. Setting $2\beta = ix$ gives $Z_{\mathrm{SO}(4)}(ir) = J_0(x)(J_0(x) - J_2(x)) + 2 J_1(x)^2$. Substituting the Bessel recurrence $J_2(x) = \frac{2}{x} J_1(x) - J_0(x)$ yields \eqref{eq:SO4_ir}. For $x > \frac{1}{2}$, we complete the square:
+\[
+2 J_0(x)^2 - \frac{2}{x} J_0(x) J_1(x) + 2 J_1(x)^2 = \frac{1}{2x^2}\Bigl[\bigl(2x J_0(x) - J_1(x)\bigr)^2 + (4x^2 - 1) J_1(x)^2\Bigr] > 0,
+\]
+since $4x^2 - 1 > 0$ and $(J_0(x), J_1(x)) \ne (0,0)$. For $0 < x \le \frac{1}{2}$, the alternating Taylor series for $J_0$ and $J_1$ satisfy $J_0(x) \ge 1 - \frac{x^2}{4} \ge \frac{15}{16}$ and $0 < \frac{J_1(x)}{x} \le \frac{1}{2}$, whence $2 J_0(x)^2 - \frac{2}{x} J_0(x) J_1(x) + 2 J_1(x)^2 \ge 2 J_0(x)\bigl(J_0(x) - \frac{1}{2}\bigr) > 0$.
+\item \emph{$\mathrm{Sp}(2)$:} From \eqref{eq:det_Spn} with $n = 2$ and $2\beta = ix$, using $I_k(ix) = i^k J_k(x)$,
+\[
+Z_{\mathrm{Sp}(2)}(ir) = \bigl(J_0(x) + J_2(x)\bigr)\bigl(J_0(x) - J_4(x)\bigr) + \bigl(J_1(x) + J_3(x)\bigr)^2.
+\]
+By the Bessel recurrence $J_{\nu-1}(x) + J_{\nu+1}(x) = \frac{2\nu}{x} J_\nu(x)$, we have $J_0 + J_2 = \frac{2}{x} J_1$, $J_1 + J_3 = \frac{4}{x} J_2$, and $J_0 - J_4 = (J_0 + J_2) - (J_2 + J_4) = \frac{2}{x} J_1 - \frac{6}{x} J_3$. Substituting $J_3 = \frac{4}{x} J_2 - J_1$ yields
+\[
+Z_{\mathrm{Sp}(2)}(ir) = \frac{4}{x^2}\bigl(J_1^2 - 3 J_1 J_3 + 4 J_2^2\bigr) = \frac{16}{x^2}\!\left(J_1(x)^2 - \frac{3}{x} J_1(x) J_2(x) + J_2(x)^2\right),
+\]
+proving the identity in \eqref{eq:Sp2_ir}. For $x > \frac{3}{2}$, completing the square gives
+\[
+J_1(x)^2 - \frac{3}{x} J_1(x) J_2(x) + J_2(x)^2 = \frac{1}{4x^2}\Bigl[\bigl(2x J_1(x) - 3 J_2(x)\bigr)^2 + (4x^2 - 9) J_2(x)^2\Bigr] > 0,
+\]
+since $4x^2 - 9 > 0$ and $(J_1(x), J_2(x)) \ne (0,0)$ (as $J_1'(x) = \frac{1}{x} J_1(x) - J_2(x)$ and $J_1$ solves Bessel's second-order ODE). For $0 < x \le \frac{3}{2}$, expand
+\[
+J_1(x) - \frac{3}{x} J_2(x) = \sum_{k=0}^\infty (-1)^k a_k(x), \qquad a_k(x) := \frac{(x/2)^{2k+1}}{k!(k+1)!}\cdot\frac{2k+1}{2(k+2)} > 0.
+\]
+For every $k \ge 0$ and every $x \in (0, 3/2]$, the ratio of consecutive terms satisfies
+\[
+\frac{a_{k+1}(x)}{a_k(x)} = \frac{x^2 (2k+3)}{4(k+1)(k+3)(2k+1)} \le \frac{9(2k+3)}{16(k+1)(k+3)(2k+1)} < 1,
+\]
+because $16(k+1)(k+3)(2k+1) \ge 48(2k+1) > 9(2k+3)$ for all $k \ge 0$. By the Leibniz alternating-series criterion,
+\[
+J_1(x) - \frac{3}{x} J_2(x) \ge a_0(x) - a_1(x) = \frac{x}{8} - \frac{x^3}{32} = \frac{x(4 - x^2)}{32} > 0 \qquad \bigl(x \in (0, 3/2]\bigr).
+\]
+Likewise, $J_1(x) \ge \frac{x}{2}(1 - \frac{x^2}{8}) > 0$ on $(0, 3/2]$, so $J_1(x)^2 - \frac{3}{x} J_1(x) J_2(x) + J_2(x)^2 = J_1(x)\bigl(J_1(x) - \frac{3}{x} J_2(x)\bigr) + J_2(x)^2 > 0$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Part (c).} Existence and uniqueness of a complex zero strictly inside $\{\RePart\beta > 0, \ImPart\beta > 0\}$ for each of $\mathrm{U}(2)$, $\mathrm{O}(2)$, $\mathrm{SO}(4)$, and $\mathrm{Sp}(2)$ is certified via the 2D complex Krawczyk interval operator in Section~\ref{sec:verification} (Table~\ref{tab:zeros}). Combining part (b) with Theorem~\ref{thm:cumulants} and Theorem~\ref{thm:verblunsky} yields the four regimes: $\mathrm{U}(1),\mathrm{O}(1),\mathrm{SU}(2)$ (all zeros on $i\R$, global GHS); $\mathrm{U}(2),\mathrm{O}(2),\mathrm{Sp}(2)$ (no zeros on $i\R$, small-$\beta$ GHS and global $\mathrm{U}(2)$ ceiling); $\mathrm{SO}(4)$ (no zeros on $i\R$, GHS violated); and $\mathrm{SO}(6)$ (infinitely many zeros on $i\R$ by Theorem~\ref{thm:morse_bott}, GHS violated).
+\end{proof}
+
+\section{Morse--Bott Imaginary-Axis Asymptotic Parity Classification}\label{sec:thm4}
+
+We now explain the parity dichotomy observed across higher ranks by analyzing the oscillatory integral $Z_G(ir) = \int_G e^{ir f_G(U)}\,\Haar$ ($r \to +\infty$, $f_G(U) := \RePart \Tr U$) via the Morse--Bott method of stationary phase \cite{hormander_1983}.
+
+\begin{lemma}[Critical manifolds and exact Hessian of $f_G$]\label{lem:morse_bott}
+Let $G \in \{\mathrm{U}(N), \mathrm{Sp}(n), \mathrm{O}(N), \mathrm{SO}(2n)\}$ with Lie algebra $\mathfrak{g}$ consisting of skew-Hermitian matrices of the corresponding real, complex, or quaternionic type.
+\begin{enumerate}
+\item[(a)] A matrix $U \in G$ is a critical point of $f_G$ if and only if $U^* = U$, i.e., $U^2 = I$. Thus the critical set of $f_G$ is the finite disjoint union of involutive Grassmannians
+\[
+\mathcal{M}_{p,q} = \{U \in G : U^2 = I,\; \mathrm{mult}(+1) = p,\; \mathrm{mult}(-1) = q\}.
+\]
+\item[(b)] At $U = \operatorname{diag}(I_p, -I_q) \in \mathcal{M}_{p,q}$, write any $X \in \mathfrak{g}$ in $(p,q)$ block form $X = \begin{pmatrix} A & B \\ -B^* & D \end{pmatrix}$ with $A \in \mathfrak{g}_p$, $D \in \mathfrak{g}_q$. Then
+\begin{equation}\label{eq:hessian_exact}
+\Hess_U(f_G)(X, X) = \left.\frac{\mathrm{d}^2}{\mathrm{d}s^2}\right|_{s=0} \RePart\Tr(U e^{sX}) = -\Tr(A^* A) + \Tr(D^* D).
+\end{equation}
+In particular, $\ker \Hess_U(f_G) = \{A = 0,\, D = 0\} = T_U \mathcal{M}_{p,q}$, so every $\mathcal{M}_{p,q}$ is a nondegenerate Morse--Bott critical submanifold of normal codimension $d_\perp(p,q) = \dim \mathfrak{g}_p + \dim \mathfrak{g}_q$ and normal Hessian signature $\sigma(p,q) = n_+ - n_- = \dim \mathfrak{g}_q - \dim \mathfrak{g}_p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $X \in \mathfrak{g}$, $\left.\frac{\mathrm{d}}{\mathrm{d}s}\right|_{s=0} \RePart\Tr(U e^{sX}) = \RePart\Tr(U X) = \frac{1}{2}\Tr((U - U^*) X)$ (using $X^* = -X$). Since $U - U^* \in \mathfrak{g}$ for all four groups (for $\mathrm{U}(N), \mathrm{O}(N), \mathrm{Sp}(n), \mathrm{SO}(2n)$, the skew-Hermitian part of any group element lies in $\mathfrak{g}$), $\RePart\Tr(UX) = 0$ for all $X \in \mathfrak{g}$ holds if and only if $U = U^*$, i.e., $U^2 = I$.
+At $U = \operatorname{diag}(I_p, -I_q)$, expanding $U e^{sX} = U(I + sX + \frac{s^2}{2} X^2 + O(s^3))$ gives $\Hess_U(f_G)(X,X) = \RePart\Tr(U X^2)$. Computing the diagonal blocks of $X^2 = \begin{pmatrix} A^2 - BB^* & AB + BD \\ -B^*A - DB^* & -B^*B + D^2 \end{pmatrix}$ and using $A^2 = -A^*A$, $D^2 = -D^*D$, the off-diagonal $-\Tr(B^*B)$ and $+\Tr(B^*B)$ terms cancel identically:
+\[
+\RePart\Tr(U X^2) = \RePart\Tr(A^2 - BB^*) - \RePart\Tr(-B^*B + D^2) = -\Tr(A^*A) + \Tr(D^*D),
+\]
+proving \eqref{eq:hessian_exact}. Since the tangent space to the conjugacy orbit $\mathcal{M}_{p,q}$ at $U$ consists precisely of commutators $[X, U]$ ($A = D = 0$), $\ker \Hess_U(f_G) = T_U \mathcal{M}_{p,q}$, with negative eigenspace $\mathfrak{g}_p$ and positive eigenspace $\mathfrak{g}_q$.
+\end{proof}
+
+\begin{theorem}[Morse--Bott imaginary-axis asymptotic parity classification]\label{thm:morse_bott}
+As $r \to +\infty$, the leading asymptotic behavior of $Z_G(ir)$ across $G \in \{\mathrm{U}(N), \mathrm{Sp}(n), \mathrm{SO}(2n), \mathrm{O}(N)\}$ splits into two exhaustive classes:
+\begin{enumerate}
+\item[(a)] \emph{Balanced (non-oscillatory positive) class:} $G \in \{\mathrm{U}(2m),\, \mathrm{Sp}(2m),\, \mathrm{SO}(4m),\, \mathrm{O}(2m) : m \ge 1\}$. Each group contains a unique minimal-codimension critical manifold $\mathcal{M}_{\mathrm{bal}}$ with $p = q$ ($\Tr U = 0$) and zero Hessian signature $\sigma = 0$. Consequently, there exists a strictly positive constant $C_G > 0$ such that
+\begin{equation}\label{eq:mb_pos}
+Z_G(ir) = C_G\, r^{-d_\perp(G)/2}\bigl(1 + O(r^{-1})\bigr) \qquad (r \to +\infty),
+\end{equation}
+where the exact half-codimension decay exponents $d_\perp(G)/2$ are:
+\begin{align*}
+\frac{d_\perp(\mathrm{U}(2m))}{2} &= m^2, &
+\frac{d_\perp(\mathrm{Sp}(2m))}{2} &= 2m^2 + m, \\
+\frac{d_\perp(\mathrm{SO}(4m))}{2} &= 2m^2 - m, &
+\frac{d_\perp(\mathrm{O}(2m))}{2} &= \binom{m}{2}.
+\end{align*}
+In particular, every group in the balanced class has at most finitely many zeros on the imaginary axis $i\R$.
+\item[(b)] \emph{Unbalanced (oscillatory) class:} $G \in \{\mathrm{U}(2m+1),\, \mathrm{Sp}(2m+1),\, \mathrm{SO}(4m+2),\, \mathrm{O}(2m+1) : m \ge 0\}$. No balanced involution exists in $G$ (for $\mathrm{SO}(4m+2)$, $\det\operatorname{diag}(I_{2m+1}, -I_{2m+1}) = (-1)^{2m+1} = -1 \notin \mathrm{SO}(4m+2)$). The minimal-codimension critical set consists of a conjugate pair $\mathcal{M}_+ \sqcup \mathcal{M}_-$ with $\Tr U = \pm c_G$ ($c_G = 1$ for $\mathrm{U}(2m+1), \mathrm{O}(2m+1)$; $c_G = 2$ for $\mathrm{Sp}(2m+1), \mathrm{SO}(4m+2)$), equal codimension $d_\perp(G)$, and opposite signatures $\pm\sigma_G$. Consequently,
+\begin{equation}\label{eq:mb_osc}
+Z_G(ir) = 2 C_G\, r^{-d_\perp(G)/2}\cos\!\left(c_G r + \frac{\pi}{4}\sigma_G\right) + O\!\left(r^{-d_\perp(G)/2 - 1}\right) \qquad (r \to +\infty)
+\end{equation}
+with $C_G > 0$, forcing $Z_G(ir)$ to change sign infinitely often and hence to possess infinitely many zeros on $i\R$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By the Morse--Bott stationary-phase theorem \cite[Theorem 7.7.5]{hormander_1983}, each critical component $\mathcal{M}_{p,q}$ contributes
+\[
+\mathcal{I}_{p,q}(r) = \left(\frac{2\pi}{r}\right)^{d_\perp(p,q)/2} e^{i r \Tr(U_{p,q}) + i\frac{\pi}{4}\sigma(p,q)} \int_{\mathcal{M}_{p,q}} |\det \Hess^\perp(f_G)|^{-1/2}\,\mathrm{d}\mathrm{vol}_{\mathcal{M}_{p,q}} \bigl(1 + O(r^{-1})\bigr),
+\]
+so the leading behavior as $r \to +\infty$ is governed by the components minimizing $d_\perp(p,q) = \dim \mathfrak{g}_p + \dim \mathfrak{g}_q$. Since $\dim \mathfrak{g}_p$ is strictly convex in $p$ ($\dim\mathfrak{u}(p) = p^2$, $\dim\mathfrak{sp}(p) = p(2p+1)$, $\dim\mathfrak{o}(p) = \frac{1}{2}p(p-1)$), $d_\perp(p,q)$ is uniquely minimized when $|p - q|$ is as small as permitted by the group constraints:
+\begin{itemize}
+\item On $\mathrm{U}(N)$ ($p + q = N$): $d_\perp = p^2 + q^2$. For $N = 2m$, the unique minimum is $(m,m)$ with $d_\perp = 2m^2$, $\Tr = 0$, $\sigma = 0$. For $N = 2m+1$, the minimal pair is $(m+1, m)$ and $(m, m+1)$ with $\Tr = \pm 1$.
+\item On $\mathrm{Sp}(n)$ ($p + q = n$ quaternionic eigenvalues, $\Tr U = 2(p-q)$): $d_\perp = p(2p+1) + q(2q+1)$. For $n = 2m$, unique minimum $(m,m)$ with $d_\perp = 2m(2m+1) = 4m^2 + 2m$, $\Tr = 0$, $\sigma = 0$. For $n = 2m+1$, minimal pair $(m+1,m), (m,m+1)$ with $\Tr = \pm 2$.
+\item On $\mathrm{SO}(2n)$ ($p + q = 2n$, $q$ must be \emph{even} since $\det\operatorname{diag}(I_p, -I_q) = (-1)^q = +1$): $d_\perp = \frac{p(p-1) + q(q-1)}{2}$. For $2n = 4m$ ($n = 2m$ even), $q = 2m$ is even, giving unique minimum $(2m,2m)$ with $d_\perp = 2m(2m-1) = 4m^2 - 2m$, $\Tr = 0$, $\sigma = 0$. For $2n = 4m+2$ ($n = 2m+1$ odd), $q = 2m+1$ is forbidden, so the minimal pair is $(2m+2, 2m)$ and $(2m, 2m+2)$ with $\Tr = \pm 2$.
+\item On $\mathrm{O}(N)$ ($p + q = N$, $q$ unrestricted): $d_\perp = \frac{p(p-1) + q(q-1)}{2}$. For $N = 2m$, unique minimum $(m,m)$ with $d_\perp = m(m-1) = 2\binom{m}{2}$, $\Tr = 0$, $\sigma = 0$; this balanced Grassmannian lies in $\mathrm{O}^+(2m) = \mathrm{SO}(2m)$ when $m$ is even and in $\mathrm{O}^-(2m)$ when $m$ is odd, dominating the opposite-determinant coset by an exact codimension gap of $+1$ (i.e., $r^{-1/2}$). For $N = 2m+1$, minimal pair $(m+1, m), (m, m+1)$ with $\Tr = \pm 1$.
+\end{itemize}
+In case (a), both phases $e^{ir\cdot 0}$ and $e^{i\frac{\pi}{4}\cdot 0}$ equal $+1$, yielding \eqref{eq:mb_pos} with $C_G > 0$. In case (b), adding the complex-conjugate contributions of $\mathcal{M}_+$ and $\mathcal{M}_-$ yields \eqref{eq:mb_osc}, whose cosine factor changes sign infinitely many times as $r \to +\infty$.
+\end{proof}
+
+\begin{remark}[Leading constants and $\mathrm{SU}(N)$]
+For the low-rank balanced groups of Theorem~\ref{thm:imag_pos}(b), inserting Hankel's asymptotic $J_\nu(x) = \sqrt{\frac{2}{\pi x}}\cos(x - \frac{\nu\pi}{2} - \frac{\pi}{4}) + O(x^{-3/2})$ directly into \eqref{eq:U2_ir}--\eqref{eq:Sp2_ir} yields the exact constants $C_{\mathrm{U}(2)} = \frac{2}{\pi}$, $C_{\mathrm{O}(2)} = \frac{1}{2}$, $C_{\mathrm{SO}(4)} = \frac{2}{\pi}$, $C_{\mathrm{Sp}(2)} = \frac{4}{\pi}$, and via \eqref{eq:det_ON}, $C_{\mathrm{O}(4)} = \frac{1}{2} C_{\mathrm{SO}(4)} = \frac{1}{\pi}$ and $C_{\mathrm{O}(6)} = \frac{1}{2} C_{\mathrm{Sp}(2)} = \frac{2}{\pi}$. Note also that for $\mathrm{SU}(N)$, $-I \in \mathrm{SU}(N)$ only when $N$ is even (for odd $N$, $Z_{\mathrm{SU}(N)}(ir)$ is non-real); among even $N = 2m$, the balanced involution $\operatorname{diag}(I_m, -I_m)$ belongs to $\mathrm{SU}(2m)$ if and only if $m$ is even ($N \equiv 0 \pmod 4$), where the trace-zero condition $\Tr X = 0$ on $\mathfrak{su}(4k)$ makes every matrix $U_\theta = \operatorname{diag}(e^{i\theta}I_{2k}, -e^{-i\theta}I_{2k})$ critical (since $U_\theta - U_\theta^* = (2i\sin\theta)I_{4k}$ is scalar), giving a smooth $\RePart\Tr U = 0$ critical stratum ($\theta \not\equiv \pm\pi/2 \pmod\pi$) of dimension $8k^2 + 1$ and even codimension $d_\perp = 8k^2 - 2$ ($d_\perp/2 = 3$ for $\mathrm{SU}(4)$).
+\end{remark}
+
+\section{Four-Layer Verification Architecture and Quantitative Tables}\label{sec:verification}
+
+All analytical proofs reside in Sections~\ref{sec:thm1}--\ref{sec:thm4}. To independently audit all algebraic identities, exact rational power series, high-precision susceptibility peaks, and complex zeros, our public MIT repository implements a four-layer verification architecture:
+\begin{enumerate}
+\item \textbf{Layer 1: Zero-float exact $\Q/\Z$ series certification (\texttt{src/verify\_zero\_float.py}).} Enforces strict \texttt{AST=(0,0,0)} (zero float literals, zero \texttt{float()} calls, zero floating-point imports). Evaluates exact truncated determinants and logarithms in $\Q[\beta]/(\beta^{D+1})$ directly from \eqref{eq:det_UN}--\eqref{eq:det_SUN}, verifying Theorem~\ref{thm:cumulants} for $\mathrm{U}(1\text{--}4)$, $\mathrm{Sp}(1\text{--}3)$, $\mathrm{O}(1\text{--}4)$ (exact negative Catalan numbers $-2,-5,-14,-42$), $\mathrm{SO}(3\text{--}6)$, and $\mathrm{SU}(2\text{--}6)$, all six Baik--Rains factorizations through degree $10$, the cylindrical Bessel--Toda identities \eqref{eq:toda}, the Riccati equations \eqref{eq:riccati}, and all four exact Bessel quadratic forms \eqref{eq:U2_ir}--\eqref{eq:Sp2_ir} through degree $12$.
+\item \textbf{Layer 2: 65-digit outward-rounded interval enclosures and separated diagnostics (\texttt{src/hp\_certify.py}).} Explicitly separates Section~A (\texttt{mpmath.iv} at 65 decimal digits using self-contained Taylor Bessel enclosures with rigorous geometric tail intervals and exact analytic row-multilinear determinant derivatives, zero finite differences) from Section~B (pointwise \texttt{mpmath.mp} diagnostics for peak coordinates $\beta_*(G)$ and large-$r$ Morse--Bott scaling). Certifies interior susceptibility peaks $\kappa_2^G(\beta_{\mathrm{wit}}) > \kappa_2^G(0)$ for $\mathrm{SO}(3\text{--}6)$ and $\mathrm{SU}(3\text{--}5)$, the $\mathrm{U}(N)$ ceiling chain \eqref{eq:un_ceiling} and $r_N'(\beta) > 0$, the dual-group sum law \eqref{eq:dual_sum}, and existence and uniqueness of off-axis complex zeros via the 2D complex Krawczyk interval operator.
+\item \textbf{Layer 3: Automated regression suite (\texttt{tests/test\_suite.py}).} Runs under \texttt{pytest -W error} (8 tests passing), enforcing \texttt{AST=(0,0,0)}, bit-exact regeneration of both JSON certificate artifacts, and independent imaginary-axis positivity checks.
+\item \textbf{Layer 4: Pure-\texttt{Init} Lean 4.36.0 formalization (\texttt{lean/ClassicalGroupPositivity/}).} Compiles under \texttt{-DwarningAsError=true} with zero \texttt{Mathlib} dependencies. All 32 public theorems are audited by \texttt{AuditAxioms.lean} and \texttt{check\_axioms.py}, using exclusively the constructive whitelist $\{\texttt{propext}, \texttt{Quot.sound}\}$ (zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{native\_decide}). As summarized in Table~\ref{tab:lean}, the Lean suite formalizes the discrete algebraic, combinatorial, SOS, and determinant cores (whereas continuous analytic steps such as ODE uniqueness, Schur integration, and stationary phase remain in the mathematical proofs of Sections~\ref{sec:thm1}--\ref{sec:thm4}).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/classical_group_dichotomy.pdf}
+\caption{Overview of the classical-group dichotomies. (a) Normalized susceptibility $\kappa_2^G(\beta)/\kappa_2^G(0)$: $\mathrm{SO}(3,4)$ and $\mathrm{SU}(3,4)$ rise above $1$ to baryon-induced peaks (Corollary~\ref{cor:peak}), whereas $\mathrm{U}(2)$, $\mathrm{Sp}(2)$, and $\mathrm{O}(3)$ stay strictly below $1$. (b) $\mathrm{U}(N)$ Verblunsky coefficients $r_N(\beta) = \langle \det U \rangle_{\mathrm{U}(N),\beta}$ ($N=1\text{--}4$), strictly increasing across the Gross--Witten--Wadia crossover $\beta_c = 2N$ (Theorem~\ref{thm:verblunsky}(a)). (c) Scaled imaginary-axis partition functions $r^{d_\perp/2} Z_G(ir)$ contrasting strictly positive non-oscillatory balanced groups ($\mathrm{Sp}(2), \mathrm{SO}(4), \mathrm{U}(2)$) against sign-changing unbalanced groups ($\mathrm{U}(1), \mathrm{SO}(6)$) (Theorems~\ref{thm:imag_pos}--\ref{thm:morse_bott}).}
+\label{fig:dichotomy}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Exact leading non-Gaussian cumulants (Theorem~\ref{thm:cumulants}) and certified susceptibility peak enclosures vs. pointwise diagnostics for $\mathrm{SO}(3\text{--}6)$ and $\mathrm{SU}(3\text{--}5)$.}
+\label{tab:peaks}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Group $G$ & $\kappa_2^G(0)$ & $\kappa_N^G(0)$ & $\kappa_{N+2}^G(0)$ & $\beta_{\mathrm{wit}}$ & Certified IV $\kappa_2^G(\beta_{\mathrm{wit}})$ & Diag. $\beta_*(G)$ & Diag. $\frac{\kappa_2^G(\beta_*)}{\kappa_2^G(0)}$ \\
+\midrule
+$\mathrm{SO}(3)$ & $1$ & $+1$ & $-4$ & $0.67$ & $1.429119878000\dots$ & $0.653173$ & $1.429488$ \\
+$\mathrm{SO}(4)$ & $1$ & $+1$ & $-5$ & $1.18$ & $1.307391063263\dots$ & $1.156200$ & $1.307784$ \\
+$\mathrm{SO}(5)$ & $1$ & $+1$ & $-6$ & $1.68$ & $1.246833345090\dots$ & $1.651265$ & $1.247211$ \\
+$\mathrm{SO}(6)$ & $1$ & $+1$ & $-7$ & $2.08$ & $1.208434215239\dots$ & $2.144226$ & $1.209765$ \\
+$\mathrm{SU}(3)$ & $1/2$ & $+1/4$ & $-5/16$ & $1.15$ & $0.690559825907\dots$ & $1.159700$ & $1.381154$ \\
+$\mathrm{SU}(4)$ & $1/2$ & $+1/8$ & $-3/16$ & $2.08$ & $0.625343777674\dots$ & $2.080804$ & $1.250688$ \\
+$\mathrm{SU}(5)$ & $1/2$ & $+1/16$ & $-7/64$ & $3.08$ & $0.593815642925\dots$ & $2.999403$ & $1.188330$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{2D Krawczyk-certified off-axis complex zeros (box half-width $10^{-25}$ inside $\{\RePart\beta>0, \ImPart\beta>0\}$) and exact Morse--Bott leading constants for balanced zero-free groups (Theorems~\ref{thm:imag_pos}--\ref{thm:morse_bott}).}
+\label{tab:zeros}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Group & Sign on $i\R$ & Certified off-axis zero $\beta_0$ & $d_\perp/2$ & Exact $C_G$ & Diag. $r^{d_\perp/2}Z_G(ir)$ ($r=200$) \\
+\midrule
+$\mathrm{U}(2)$ & $> 0\;\forall r\in\R$ & $1.279602540299 + 2.980382414790\,i$ & $1$ & $2/\pi \approx 0.636620$ & $0.637459$ \\
+$\mathrm{O}(2)$ & $> 0\;\forall r\in\R$ & $0.786560730671 + 1.870815038684\,i$ & $0$ & $1/2 = 0.500000$ & $0.480587$ \\
+$\mathrm{SO}(4)$ & $> 0\;\forall r\in\R$ & $1.215866882732 + 1.695837728210\,i$ & $1$ & $2/\pi \approx 0.636620$ & $0.636618$ \\
+$\mathrm{Sp}(2)$ & $> 0\;\forall r\in\R$ & $1.096881072393 + 2.474394450080\,i$ & $3$ & $4/\pi \approx 1.273240$ & $1.273236$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Summary of the 32 pure-\texttt{Init} Lean 4.36.0 theorems in the \texttt{ClassicalGroupPositivity} library (all audited axiom-clean under $\{\texttt{propext}, \texttt{Quot.sound}\}$, zero \texttt{Classical.choice}).}
+\label{tab:lean}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{5.75cm}@{}}
+\toprule
+Module & Key Declarations (Count) & Mathematical Core Formalized \\
+\midrule
+\texttt{CumulantCombinatorics} & \texttt{binom\_absorption}, \texttt{catalan\_mul\_eq\_binom}, \texttt{catalan\_succ\_pos}, \texttt{so\_second\_cumulant\_cancellation}, \texttt{su\_second\_cumulant\_cancellation}, \texttt{baryon\_degree\_separation} (11) & Universal Catalan divisibility $(n+1)C_n = \binom{2n}{n}$, $C_{N+1} > 0$, exact $\mathrm{SO}(N)/\mathrm{SU}(N)$ $\kappa_{N+2}$ cancellations, and degree separation $N + 2 < 2N$ for all $N \ge 3$. \\
+\addlinespace[4pt]
+\texttt{BesselQuadraticSOS} & \texttt{so4\_quadratic\_sos}, \texttt{so4\_quadratic\_pos}, \texttt{sp2\_quadratic\_sos}, \texttt{sp2\_quadratic\_pos}, \texttt{sp2\_alternating\_ratio\_lt\_one}, \texttt{bessel\_riccati\_cancellation}, \texttt{bessel\_riccati\_third\_deriv\_neg}, \texttt{verblunsky\_second\_deriv\_pos} (11) & Cleared-denominator SOS positivity for $\mathrm{SO}(4)$ and $\mathrm{Sp}(2)$, universal Leibniz ratio bound $\forall k$, exact Bessel--Riccati third-derivative cancellation, and Verblunsky $r_N''(\beta_0)$ sign. \\
+\addlinespace[4pt]
+\texttt{ParityAndMorseBott} & \texttt{centrosymmetric\_det2}, \texttt{centrosymmetric\_det4}, \texttt{morse\_bott\_UN\_codim}, \texttt{morse\_bott\_Spn\_codim}, \texttt{morse\_bott\_SO4m\_codim}, \texttt{morse\_bott\_O2m\_codim\_even}, \texttt{balanced\_involution\_det\_mod4} (10) & Exact 2- and 4-variable centrosymmetric Toeplitz factorizations in $\Z[a_0,\dots,a_3]$, all four Morse--Bott codimensions, $+1$ coset gap for $\mathrm{O}(2m)$, and $(-1)^n = 1 \iff 2 \mid n$. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Data and Code Availability}
+All verification scripts, JSON certificate artifacts, the pure-\texttt{Init} Lean 4.36.0 formalization, and the LaTeX source are openly available under the MIT license at \url{https://github.com/lluiseriksson/classical-group-cumulants-positivity}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

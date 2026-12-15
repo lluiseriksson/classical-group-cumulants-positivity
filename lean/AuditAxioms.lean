@@ -1,0 +1,40 @@
+import ClassicalGroupPositivity
+
+-- Exhaustive axiom audit of all public theorems in ClassicalGroupPositivity.
+-- Pure-Init Lean 4.36.0: only propext and Quot.sound permitted (zero sorryAx,
+-- zero Classical.choice, zero Lean.ofReduceBool / Lean.trustCompiler).
+
+#print axioms ClassicalGroupPositivity.binom_self
+#print axioms ClassicalGroupPositivity.binom_eq_zero_of_lt
+#print axioms ClassicalGroupPositivity.binom_absorption
+#print axioms ClassicalGroupPositivity.catalan_mul_eq_binom
+#print axioms ClassicalGroupPositivity.binom_central_pos
+#print axioms ClassicalGroupPositivity.catalan_succ_pos
+#print axioms ClassicalGroupPositivity.catalan_small_values
+#print axioms ClassicalGroupPositivity.so_second_cumulant_cancellation
+#print axioms ClassicalGroupPositivity.su_second_cumulant_cancellation
+#print axioms ClassicalGroupPositivity.baryon_degree_separation
+#print axioms ClassicalGroupPositivity.det_one_precedes_full_group
+
+#print axioms ClassicalGroupPositivity.sq_nonneg_int
+#print axioms ClassicalGroupPositivity.sq_pos_of_ne_zero
+#print axioms ClassicalGroupPositivity.so4_quadratic_sos
+#print axioms ClassicalGroupPositivity.so4_quadratic_pos
+#print axioms ClassicalGroupPositivity.sp2_quadratic_sos
+#print axioms ClassicalGroupPositivity.sp2_quadratic_pos
+#print axioms ClassicalGroupPositivity.sp2_alternating_ratio_lt_one
+#print axioms ClassicalGroupPositivity.sp2_small_x_lower_bound
+#print axioms ClassicalGroupPositivity.bessel_riccati_cancellation
+#print axioms ClassicalGroupPositivity.bessel_riccati_third_deriv_neg
+#print axioms ClassicalGroupPositivity.verblunsky_second_deriv_pos
+
+#print axioms ClassicalGroupPositivity.centrosymmetric_det2
+#print axioms ClassicalGroupPositivity.centrosymmetric_det4
+#print axioms ClassicalGroupPositivity.morse_bott_UN_codim
+#print axioms ClassicalGroupPositivity.morse_bott_Spn_codim
+#print axioms ClassicalGroupPositivity.morse_bott_SO4m_codim
+#print axioms ClassicalGroupPositivity.morse_bott_O2m_codim
+#print axioms ClassicalGroupPositivity.morse_bott_O2m_codim_even
+#print axioms ClassicalGroupPositivity.morse_bott_O_even_subleading_gap
+#print axioms ClassicalGroupPositivity.morse_bott_O_odd_subleading_gap
+#print axioms ClassicalGroupPositivity.balanced_involution_det_mod4

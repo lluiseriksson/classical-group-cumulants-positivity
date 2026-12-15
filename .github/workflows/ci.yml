@@ -1,0 +1,39 @@
+name: Verify Classical-Group Cumulants and Positivity
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: pip install mpmath pytest
+      - name: Run Layer 1 zero-float exact Q/Z verification
+        run: python src/verify_zero_float.py
+      - name: Run Layer 2 65-dps interval certification
+        run: python src/hp_certify.py
+      - name: Run Layer 3 pytest regression suite (-W error)
+        run: pytest -W error -v
+      - name: Verify certificate artifacts match committed JSON bit-for-bit
+        run: git diff --exit-code certificates/
+
+  lean4-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build pure-Init Lean 4.36.0 suite and verify strict axiom whitelist
+        working-directory: lean
+        run: |
+          lake build
+          python3 check_axioms.py

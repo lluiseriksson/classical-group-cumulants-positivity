@@ -1,0 +1,11 @@
+name = "classical_group_positivity"
+version = "0.1.0"
+defaultTargets = ["ClassicalGroupPositivity", "AuditAxioms"]
+
+[[lean_lib]]
+name = "ClassicalGroupPositivity"
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "AuditAxioms"
+moreLeanArgs = ["-DwarningAsError=true"]
