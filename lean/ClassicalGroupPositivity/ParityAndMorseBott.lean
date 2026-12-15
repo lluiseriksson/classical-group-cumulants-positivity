@@ -174,7 +174,8 @@ theorem codim_Spn_balanced (m : Nat) : spCodim m m = 2 * (2 * (m * m) + m) := by
   have h2 : m * (2 * m) = 2 * (m * m) := by ac_rfl
   rw [h2]; omega
 
-/-- Subleading codimension gap for Sp(2m): spCodim(m+1, m-1) = spCodim(m, m) + 4 (giving O(r^{-2})). -/
+/-- Subleading codimension gap for Sp(2m): spCodim(m+1, m-1) = spCodim(m, m) + 4
+    (subleading stratum O(r^{-2}), leaving internal O(r^{-1}) remainder in Theorem 4(a)). -/
 theorem codim_Spn_subleading_gap (m : Nat) (hm : m ≥ 1) :
     spCodim (m + 1) (m - 1) = spCodim m m + 4 := by
   unfold spCodim

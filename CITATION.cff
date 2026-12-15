@@ -6,7 +6,7 @@ authors:
     given-names: "Lluis"
     email: "editor@airr.science"
     affiliation: "Independent Researcher, Östersund, Sweden"
-version: "3.0.0"
+version: "3.1.0"
 date-released: "2026-12-15"
 license: "MIT"
 repository-code: "https://github.com/lluiseriksson/classical-group-cumulants-positivity"
